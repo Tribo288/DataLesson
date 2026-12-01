@@ -1,0 +1,27 @@
+{
+  "users": [
+    { "id": 1, "name": "Hạ Trùng Bất Khả Ngữ Băng", "email": "hatrungbatngu@datalesson.vn", "role": "student", "status": "active", "joined": "2026-09-02" },
+    { "id": 2, "name": "Ngày Mai là Ngày Nghỉ", "email": "today@datalesson.vn", "role": "student", "status": "active", "joined": "2026-09-04" },
+    { "id": 3, "name": "Hôm nay tôi buồn", "email": "thuha@datalesson.vn", "role": "student", "status": "locked", "joined": "2026-09-06" },
+    { "id": 4, "name": "Kẻ Cướp Mặt Trăng", "email": "moonse@datalesson.vn", "role": "teacher", "status": "active", "joined": "2026-08-20" },
+    { "id": 5, "name": "Mặt Trang", "email": "moon.pt@datalesson.vn", "role": "teacher", "status": "active", "joined": "2026-08-22" }
+  ],
+  "courses": [
+    { "id": 1, "title": "Mô hình ER và chuyển đổi sang lược đồ quan hệ", "category": "Thiết kế CSDL", "level": "Cơ bản", "lessons": 8, "students": 126, "duration": "4 giờ 30 phút", "progress": 62, "status": "published", "color": "mint", "description": "Học cách đọc phát biểu nghiệp vụ, xác định thực thể, thuộc tính và ràng buộc quan hệ trước khi chuyển thành bảng." },
+    { "id": 2, "title": "SQL Playground: Truy vấn dữ liệu từ cơ bản", "category": "SQL", "level": "Cơ bản", "lessons": 12, "students": 184, "duration": "6 giờ", "progress": 35, "status": "published", "color": "blue", "description": "Thực hành SELECT, WHERE, JOIN và GROUP BY trên bộ dữ liệu quản lý sinh viên giả lập." },
+    { "id": 3, "title": "Chuẩn hóa CSDL: 1NF đến BCNF", "category": "Chuẩn hóa", "level": "Trung bình", "lessons": 10, "students": 98, "duration": "5 giờ", "progress": 0, "status": "published", "color": "amber", "description": "Nhận diện phụ thuộc hàm, loại bỏ dư thừa và từng bước đưa lược đồ về dạng chuẩn." },
+    { "id": 4, "title": "Đồ án thiết kế CSDL Quản lý thư viện", "category": "Đồ án", "level": "Nâng cao", "lessons": 6, "students": 54, "duration": "3 giờ 30 phút", "progress": 0, "status": "draft", "color": "violet", "description": "Một đề đồ án hoàn chỉnh từ phân tích yêu cầu, vẽ ER, chuẩn hóa đến viết truy vấn báo cáo." }
+  ],
+  "assignments": [
+    { "id": 1, "title": "Bài tập 1: Vẽ ER cho hệ thống quản lý thư viện", "courseId": 1, "type": "ER Diagram", "due": "2026-12-05", "status": "submitted", "score": null, "submissions": 32 },
+    { "id": 2, "title": "Bài tập 2: Truy vấn dữ liệu sinh viên", "courseId": 2, "type": "SQL", "due": "2026-12-08", "status": "pending", "score": null, "submissions": 18 },
+    { "id": 3, "title": "Bài tập 3: Chuẩn hóa lược đồ bán hàng", "courseId": 3, "type": "Chuẩn hóa", "due": "2026-12-12", "status": "todo", "score": null, "submissions": 0 },
+    { "id": 4, "title": "Kiểm tra giữa kỳ", "courseId": 1, "type": "Lý thuyết", "due": "2026-11-30", "status": "graded", "score": 8.5, "submissions": 41 }
+  ],
+  "lessons": [
+    { "id": 1, "courseId": 1, "title": "Nhận diện thực thể và thuộc tính", "duration": "18 phút", "status": "completed" },
+    { "id": 2, "courseId": 1, "title": "Các loại quan hệ và bản số", "duration": "24 phút", "status": "completed" },
+    { "id": 3, "courseId": 1, "title": "Thực hành vẽ ER trên trình biên tập", "duration": "32 phút", "status": "current" },
+    { "id": 4, "courseId": 1, "title": "Chuyển ER thành lược đồ quan hệ", "duration": "26 phút", "status": "locked" }
+  ]
+}
