@@ -1,5 +1,13 @@
 # DataLesson - Nền tảng Học tập & Quản lý Dữ liệu
+## Demo
+https://tludatalesson.site
 
+## Tính năng
+- Học mô hình ER và chuyển đổi sang lược đồ quan hệ
+- Thực hành SQL
+- Quản lý khóa học, bài tập và người dùng
+- Theo dõi tiến độ học tập
+- Giao diện sáng/tối
 ## Cấu trúc dự án
 
 Dự án được tổ chức theo cấu trúc các trang web tĩnh kết hợp JavaScript và tệp JSON làm cơ sở dữ liệu giả lập:
@@ -28,10 +36,7 @@ DataLesson
     ├── screen-list.md      # Danh sách màn hình giao diện
     └── team-assignment.md  # Phân công công việc nhóm
 ```
-
-## Các tính năng chính
-
-- **Trang chủ (`index.html`):** Giới thiệu tổng quan nội dung và điều hướng người dùng.
-- **Đăng nhập & Đăng ký (`login/`, `register/`):** Giao diện xác thực tài khoản người dùng.
-- **Bảng điều khiển (`dashboard/`):** Khu vực quản lý học tập và theo dõi dữ liệu cá nhân.
-- **Cơ sở dữ liệu giả lập (`db.json`):** Quản lý thông tin nhanh chóng qua định dạng JSON.
+## Dữ liệu và giới hạn
+- Dữ liệu người dùng được lưu trong LocalStorage
+- db.json là dữ liệu mẫu
+- Phiên bản hiện tại chưa có backend và xác thực server
