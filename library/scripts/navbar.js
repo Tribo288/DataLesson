@@ -1,9 +1,11 @@
 const { useState } = React;
 
 // --- COMPONENT NAVBAR ---
-function Navbar({ activeTab, setActiveTab }) {
+function Navbar({ activeTab, setActiveTab = () => {} }) {
   const [isOpen, setIsOpen] = useState(false);
   const currentUser = localStorage.getItem("saved_user");
+  const isLoginPage = window.location.pathname.includes("/login/");
+  const rootPath = isLoginPage ? "../" : "";
 
   const navItems = [
     { id: "home", label: "Trang chủ" },
@@ -12,14 +14,30 @@ function Navbar({ activeTab, setActiveTab }) {
     { id: "contact", label: "Liên hệ" },
   ];
 
+  const accountLabel = currentUser || (isLoginPage ? "Đăng ký" : "Đăng nhập");
+  const accountHref = currentUser
+    ? `${rootPath}dashboard/`
+    : isLoginPage
+      ? `${rootPath}register/`
+      : `${rootPath}login/`;
+
   const accountLink = (
     <a
-      href={currentUser ? "dashboard/index.html" : "login/index.html"}
+      href={accountHref}
       className="font-medium text-blue-600 hover:text-blue-700"
     >
-      {currentUser || "Đăng nhập"}
+      {accountLabel}
     </a>
   );
+
+  const handleNavigation = (tab) => {
+    if (isLoginPage) {
+      window.location.href = `${rootPath}`;
+      return;
+    }
+
+    setActiveTab(tab);
+  };
 
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
@@ -27,19 +45,25 @@ function Navbar({ activeTab, setActiveTab }) {
         <div className="flex justify-between items-center h-16">
           
           {/* Logo */}
-          <div 
-            onClick={() => setActiveTab("home")}
-            className="text-xl font-bold text-blue-600 cursor-pointer"
-          >
-            DataLesson
-          </div>
+          {isLoginPage ? (
+            <a href="../" className="text-xl font-bold text-blue-600">
+              DataLesson
+            </a>
+          ) : (
+            <div
+              onClick={() => handleNavigation("home")}
+              className="text-xl font-bold text-blue-600 cursor-pointer"
+            >
+              DataLesson
+            </div>
+          )}
 
           {/* Desktop */}
           <div className="hidden md:flex space-x-8">
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => handleNavigation(item.id)}
                 className={`font-medium transition ${
                   activeTab === item.id
                     ? "text-blue-600 border-b-2 border-blue-600"
@@ -71,7 +95,7 @@ function Navbar({ activeTab, setActiveTab }) {
             <button
               key={item.id}
               onClick={() => {
-                setActiveTab(item.id);
+                handleNavigation(item.id);
                 setIsOpen(false);
               }}
               className={`block w-full text-left py-2 px-3 rounded ${
@@ -84,10 +108,10 @@ function Navbar({ activeTab, setActiveTab }) {
             </button>
           ))}
           <a
-            href={currentUser ? "dashboard/index.html" : "login/index.html"}
+            href={accountHref}
             className="block w-full text-left py-2 px-3 rounded text-blue-600 hover:bg-gray-100"
           >
-            {currentUser || "Đăng nhập"}
+            {accountLabel}
           </a>
         </div>
       )}
@@ -97,7 +121,12 @@ function Navbar({ activeTab, setActiveTab }) {
 
 // --- COMPONENT CHÍNH ---
 function App() {
-  const [activeTab, setActiveTab] = useState("home");
+  const [activeTab, setActiveTab] = useState(() => {
+    const requestedTab = window.location.hash.slice(1);
+    return ["home", "about", "services", "contact"].includes(requestedTab)
+      ? requestedTab
+      : "home";
+  });
   const [count, setCount] = useState(0);
 
   return (
@@ -147,6 +176,9 @@ function App() {
     </div>
   );
 }
+window.DataLessonNavbar = Navbar;
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(<App />);
+const homeRoot = document.getElementById("root");
+if (homeRoot.dataset.page === "home") {
+  ReactDOM.createRoot(homeRoot).render(<App />);
+}
