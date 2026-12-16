@@ -1,12 +1,14 @@
-const { useState } = React;
+const { useState: useLoginState } = React;
 
-function App() {
-  const [currentUser, setCurrentUser] = useState(() => {
+const LoginNavbar = window.DataLessonNavbar;
+
+function LoginApp() {
+  const [currentUser, setCurrentUser] = useLoginState(() => {
     return localStorage.getItem("saved_user") || "";
   });
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
+  const [username, setUsername] = useLoginState("");
+  const [password, setPassword] = useLoginState("");
+  const [error, setError] = useLoginState("");
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -26,8 +28,7 @@ function App() {
     setPassword("");
   };
 
-  if (currentUser) {
-    return (
+  const content = currentUser ? (
       <div className="bg-white p-8 rounded-xl shadow-md text-center w-80">
         <h2 className="text-xl font-bold text-gray-800 mb-4">
           Xin chào, <span className="text-blue-600">{currentUser}</span>!
@@ -45,10 +46,7 @@ function App() {
           Đăng xuất
         </button>
       </div>
-    );
-  }
-
-  return (
+  ) : (
     <div className="bg-white p-8 rounded-xl shadow-md w-80">
       <h2 className="text-2xl font-bold text-center text-gray-800 mb-6">
         Đăng nhập
@@ -90,9 +88,27 @@ function App() {
           Đăng nhập
         </button>
       </form>
+      <p className="mt-4 text-center text-sm text-gray-600">
+        Chưa có tài khoản?{" "}
+        <a
+          href="../register/index.html"
+          className="font-semibold text-blue-600 hover:text-blue-700"
+        >
+          Đăng ký
+        </a>
+      </p>
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-100">
+      <LoginNavbar activeTab="login" />
+      <main className="flex min-h-[calc(100vh-4rem)] items-center justify-center p-4">
+        {content}
+      </main>
     </div>
   );
 }
 
-const root = ReactDOM.createRoot(document.getElementById("root"));
-root.render(<App />);
+const loginRoot = ReactDOM.createRoot(document.getElementById("root"));
+loginRoot.render(<LoginApp />);
