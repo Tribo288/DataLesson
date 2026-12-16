@@ -1,38 +1,19 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#173f3a">
-  
-
-  <title>DataLesson</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon.svg" />
-  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
-  <link rel="shortcut icon" href="assets/icons/favicon.svg" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://tludatalesson.site/" />
-  <meta property="og:title" content="Database is EEZEE !" />
-  <meta property="og:description" content="Hỗ trợ học tập và giảng dạy môn cơ sở dữ liệu sinh viên - giảng viên" />
-  <meta property="og:image" content="https://tludatalesson.site/assets/images/og-preview.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://tludatalesson.site/assets/images/og-preview.png" />
-
-  <script>
-    try {
-      const saved = JSON.parse(localStorage.getItem('datalesson_prototype_v1') || '{}');
-      document.documentElement.dataset.theme = saved.theme === 'dark' ? 'dark' : 'light';
-    } catch {
-      document.documentElement.dataset.theme = 'light';
-    }
-  </script>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="library/css/style.css">
+    <!-- Cài đặt thư viện tailwindCss + React -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <title>Main</title>
 </head>
 <body>
-  <div id="app"></div>
-  <div id="toast-region" class="toast-region" aria-live="polite"></div>
-  <div id="modal-root"></div>
-  <script src="app.js"></script>
+    <div id="root"></div>
+    
+
 </body>
 </html>
