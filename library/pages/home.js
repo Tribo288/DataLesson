@@ -2,19 +2,94 @@ const Navbar = window.DataLessonNavbar;
 
 function HomeApp() {
   const [activeTab, setActiveTab] = React.useState("home");
-
-  // Bước 4 sẽ thay dòng này bằng DataLessonAuth.getUser()
-  const user = null;
+  const [user, setUser] = React.useState("Hotaru");
+  // const [user, setUser] = React.useState(() =>
+  //   window.DataLessonAuth
+  //     ? window.DataLessonAuth.getUser()
+  //     : localStorage.getItem("saved_user")
+  // );
+  const handleLogout = () => {
+    setUser(null);
+  };
+  // // 2. Thêm lại hàm xử lý đăng xuất
+  // const handleLogout = () => {
+  //   if (window.DataLessonAuth) {
+  //     window.DataLessonAuth.logout();
+  //   } else {
+  //     localStorage.removeItem("saved_user");
+  //   }
+  //   setUser(null);
+  // };
+  const getLinkClass = (tab) =>
+    activeTab === tab
+      ? "text-blue-600 font-semibold"
+      : "text-gray-600 hover:text-blue-600 transition";
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar
-        rootPath="./"
-        currentPage="home"
-        user={user}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
+      <Navbar rootPath="./" showDefaultLinks={false}>
+        {/* <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            setActiveTab("home");
+          }}
+          className={getLinkClass("home")}
+        >
+          Trang chủ
+        </a>
+
+        <a
+          href="#about"
+          onClick={(e) => {
+            e.preventDefault();
+            setActiveTab("about");
+          }}
+          className={getLinkClass("about")}
+        >
+          Giới thiệu
+        </a> */}
+        {user ? (
+          
+          <div className="flex items-center gap-3">
+            <a
+              href="./dashboard/"
+              className="flex items-center gap-2 text-gray-700 font-medium hover:text-blue-600 transition"
+            >
+              <span>{user}</span>
+            </a>
+
+            <button
+              onClick={handleLogout}
+              className="flex items-center border border-gray gap-2 text-black px-4 py-1.5 rounded-lg hover:border-black transition text-sm"
+            >
+              Đăng xuất
+            </button>
+          </div>
+        ) : (
+          <a
+            href="./login/"
+            className="flex items-center gap-2 bg-blue-600 text-white px-4 py-1.5 rounded-lg hover:bg-blue-700 transition"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="w-4 h-4"
+            >
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span>Đăng nhập</span>
+          </a>
+        )}
+
+
+      </Navbar>
 
       <main className="max-w-6xl w-full mx-auto px-4 py-10">
         {activeTab === "home" && (
