@@ -1,43 +1,76 @@
-const username = localStorage.getItem("saved_user");
+function DashboardApp() {
+  const [profile, setProfile] = React.useState(null);
+  const [isLoading, setIsLoading] = React.useState(true);
+  const [error, setError] = React.useState("");
 
-if (!username) {
-  window.location.replace("../login/index.html");
-} else {
-  function Dashboard() {
-    const handleLogout = () => {
-      localStorage.removeItem("saved_user");
-      window.location.href = "../index.html";
-    };
+  React.useEffect(() => {
+    const auth = window.DataLessonAuth;
 
-    return (
-      <div className="min-h-screen bg-gray-100">
-        <header className="bg-white shadow-sm">
-          <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-            <a href="../index.html" className="text-xl font-bold text-blue-600">
-              DataLesson
-            </a>
-            <button
-              onClick={handleLogout}
-              className="font-medium text-red-600 hover:text-red-700"
-            >
-              Đăng xuất
-            </button>
-          </div>
-        </header>
-        <main className="mx-auto max-w-5xl px-4 py-10">
-          <section className="rounded-xl bg-white p-8 shadow-sm">
-            <h1 className="text-2xl font-bold text-gray-800">
-              Xin chào, <span className="text-blue-600">{username}</span>!
-            </h1>
-            <p className="mt-2 text-gray-600">
-              Chào mừng bạn đến với trang chủ cá nhân.
-            </p>
-          </section>
-        </main>
-      </div>
-    );
-  }
+    if (!auth) {
+      setError("Chưa khởi tạo được kết nối Supabase.");
+      setIsLoading(false);
+      return;
+    }
 
-  const root = ReactDOM.createRoot(document.getElementById("root"));
-  root.render(<Dashboard />);
+    auth.getCurrentProfile()
+      .then((currentProfile) => {
+        if (!currentProfile) {
+          window.location.replace("../login/");
+          return;
+        }
+        setProfile(currentProfile);
+      })
+      .catch((loadError) => setError(loadError.message))
+      .finally(() => setIsLoading(false));
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await window.DataLessonAuth.signOut();
+      window.location.replace("../index.html");
+    } catch (logoutError) {
+      setError(logoutError.message);
+    }
+  };
+
+  return (
+    <main className="mx-auto max-w-3xl px-6 py-12">
+      <a href="../index.html" className="text-[#4b809c] hover:underline">
+        ← DataLesson
+      </a>
+      <section className="mt-8 rounded-2xl bg-white p-8 shadow">
+        <h1 className="text-3xl font-bold text-[#263e5e]">Trang cá nhân</h1>
+        {isLoading ? (
+          <p className="mt-4 text-gray-600">Đang tải thông tin...</p>
+        ) : profile ? (
+          <dl className="mt-6 space-y-3 text-gray-700">
+            <div>
+              <dt className="font-semibold">Tên tài khoản</dt>
+              <dd>{profile.username}</dd>
+            </div>
+            <div>
+              <dt className="font-semibold">Email</dt>
+              <dd>{profile.email}</dd>
+            </div>
+          </dl>
+        ) : null}
+        {error && (
+          <p role="alert" className="mt-4 text-sm text-red-600">
+            {error}
+          </p>
+        )}
+        {profile && (
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="mt-8 rounded-lg bg-[#4b809c] px-5 py-3 font-semibold text-white hover:bg-[#3d6f89]"
+          >
+            Đăng xuất
+          </button>
+        )}
+      </section>
+    </main>
+  );
 }
+
+ReactDOM.createRoot(document.getElementById("root")).render(<DashboardApp />);
