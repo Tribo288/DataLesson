@@ -54,14 +54,14 @@ function HomeApp() {
           <div className="flex items-center gap-3">
             <a
               href="./dashboard/"
-              className="flex items-center gap-2 text-gray-700 font-medium hover:text-blue-600 transition"
+              className="flex items-center gap-2 text-lg gap-2 px-4 text-gray-700  hover:text-blue-600 transition"
             >
               <span>{user}</span>
             </a>
 
             <button
               onClick={handleLogout}
-              className="flex items-center border border-gray gap-2 text-black px-4 py-1.5 rounded-lg hover:border-black transition text-sm"
+              className="flex items-center border border-gray gap-2 text-black text-lg px-4 font-medium py-1.5 rounded-lg hover:border-black transition text-sm"
             >
               Đăng xuất
             </button>
