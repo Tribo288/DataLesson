@@ -1,19 +1,70 @@
-let username = "admin";
-let pasworld = "123";
-
 function LoginApp() {
+  const [isRegistering, setIsRegistering] = React.useState(false);
   const [accountInput, setAccountInput] = React.useState("");
+  const [emailInput, setEmailInput] = React.useState("");
   const [passwordInput, setPasswordInput] = React.useState("");
+  const [confirmPassword, setConfirmPassword] = React.useState("");
   const [showPassword, setShowPassword] = React.useState(false);
   const [message, setMessage] = React.useState("");
+  const [messageType, setMessageType] = React.useState("error");
+  const [isSubmitting, setIsSubmitting] = React.useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
-    setMessage(
-      accountInput.trim() === username && passwordInput === pasworld
-        ? "Đăng nhập thành công."
-        : "Tài khoản hoặc mật khẩu không chính xác."
-    );
+    const auth = window.DataLessonAuth;
+
+    if (!auth) {
+      setMessage("Chưa khởi tạo được kết nối Supabase. Hãy kiểm tra cấu hình.");
+      setMessageType("error");
+      return;
+    }
+
+    if (isRegistering && passwordInput !== confirmPassword) {
+      setMessage("Mật khẩu xác nhận không trùng khớp.");
+      setMessageType("error");
+      return;
+    }
+
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      if (isRegistering) {
+        const { requiresEmailConfirmation } = await auth.signUp({
+          username: accountInput,
+          email: emailInput,
+          password: passwordInput,
+        });
+
+        if (requiresEmailConfirmation) {
+          setMessage("Đăng ký thành công. Hãy kiểm tra email để xác nhận tài khoản.");
+          setMessageType("info");
+          return;
+        }
+
+        window.location.href = "../index.html";
+        return;
+      }
+
+      await auth.signIn({
+        email: accountInput,
+        password: passwordInput,
+      });
+      window.location.href = "../index.html";
+    } catch (error) {
+      if (error instanceof TypeError) {
+        setMessage("Không thể kết nối Supabase. Hãy kiểm tra kết nối mạng.");
+        setMessageType("error");
+        return;
+      }
+      if (error instanceof Error) {
+        setMessage(error.message);
+        setMessageType("error");
+        return;
+      }
+      throw error;
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -40,22 +91,22 @@ function LoginApp() {
       <section className="-mt-7 flex flex-1 items-center justify-center rounded-t-[2rem] bg-white px-6 py-12 md:mt-0 md:rounded-l-[4rem] md:rounded-tr-none md:px-12 lg:px-20">
         <div className="w-full max-w-lg">
           <h1 className="mb-10 text-center font-serif text-3xl font-bold tracking-wide text-[#263e5e] sm:text-4xl">
-            Đăng nhập
+            {isRegistering ? "Đăng ký tài khoản" : "Đăng nhập"}
           </h1>
 
-          <form onSubmit={handleSubmit} className="space-y-7">
+          <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label
-                htmlFor="username"
+                htmlFor="account"
                 className="mb-3 block font-serif text-sm font-medium uppercase tracking-wide text-gray-500"
               >
-                Tài khoản
+                {isRegistering ? "Tên tài khoản" : "Email"}
               </label>
               <input
-                id="username"
-                name="username"
-                type="text"
-                autoComplete="username"
+                id="account"
+                name="account"
+                type={isRegistering ? "text" : "email"}
+                autoComplete={isRegistering ? "username" : "email"}
                 required
                 value={accountInput}
                 onChange={(event) => {
@@ -65,6 +116,30 @@ function LoginApp() {
                 className="h-12 w-full border-b-2 border-gray-300 bg-[#e8f0fd] px-3 text-base text-gray-900 outline-none transition focus:border-[#4b809c] focus:ring-2 focus:ring-[#4b809c]/20"
               />
             </div>
+
+            {isRegistering && (
+              <div>
+                <label
+                  htmlFor="email"
+                  className="mb-3 block font-serif text-sm font-medium uppercase tracking-wide text-gray-500"
+                >
+                  Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={emailInput}
+                  onChange={(event) => {
+                    setEmailInput(event.target.value);
+                    setMessage("");
+                  }}
+                  className="h-12 w-full border-b-2 border-gray-300 bg-[#e8f0fd] px-3 text-base text-gray-900 outline-none transition focus:border-[#4b809c] focus:ring-2 focus:ring-[#4b809c]/20"
+                />
+              </div>
+            )}
 
             <div>
               <label
@@ -78,7 +153,7 @@ function LoginApp() {
                   id="password"
                   name="password"
                   type={showPassword ? "text" : "password"}
-                  autoComplete="current-password"
+                  autoComplete={isRegistering ? "new-password" : "current-password"}
                   required
                   value={passwordInput}
                   onChange={(event) => {
@@ -98,13 +173,39 @@ function LoginApp() {
               </div>
             </div>
 
+            {isRegistering && (
+              <div>
+                <label
+                  htmlFor="confirm-password"
+                  className="mb-3 block font-serif text-sm font-medium uppercase tracking-wide text-gray-500"
+                >
+                  Xác nhận mật khẩu
+                </label>
+                <input
+                  id="confirm-password"
+                  name="confirm-password"
+                  type={showPassword ? "text" : "password"}
+                  autoComplete="new-password"
+                  required
+                  value={confirmPassword}
+                  onChange={(event) => {
+                    setConfirmPassword(event.target.value);
+                    setMessage("");
+                  }}
+                  className="h-12 w-full border-b-2 border-gray-300 bg-[#e8f0fd] px-3 text-base text-gray-900 outline-none transition focus:border-[#4b809c] focus:ring-2 focus:ring-[#4b809c]/20"
+                />
+              </div>
+            )}
+
             {message && (
               <p
                 role="status"
                 className={`text-sm font-medium ${
-                  message === "Đăng nhập thành công."
+                  messageType === "success"
                     ? "text-emerald-700"
-                    : "text-red-600"
+                    : messageType === "info"
+                      ? "text-[#4b809c]"
+                      : "text-red-600"
                 }`}
               >
                 {message}
@@ -113,18 +214,39 @@ function LoginApp() {
 
             <button
               type="submit"
-              className="w-full rounded-xl bg-[#4b809c] px-5 py-3.5 font-serif text-lg font-bold text-white transition hover:bg-[#3d6f89] focus:outline-none focus:ring-4 focus:ring-[#4b809c]/30"
+              disabled={isSubmitting}
+              className="w-full rounded-xl bg-[#4b809c] px-5 py-3.5 font-serif text-lg font-bold text-white transition hover:bg-[#3d6f89] focus:outline-none focus:ring-4 focus:ring-[#4b809c]/30 disabled:cursor-wait disabled:opacity-70"
             >
-              Đăng nhập
+              {isSubmitting
+                ? "Đang xử lý..."
+                : isRegistering
+                  ? "Tạo tài khoản"
+                  : "Đăng nhập"}
             </button>
           </form>
 
-          <a
-            href="#forgot-password"
-            className="mx-auto mt-8 block w-fit text-sm font-medium text-[#4b809c] underline decoration-[#4b809c]/50 underline-offset-4 hover:text-[#315d77]"
-          >
-            Quên mật khẩu?
-          </a>
+          {!isRegistering && (
+            <a
+              href="#forgot-password"
+              className="mx-auto mt-8 block w-fit text-sm font-medium text-[#4b809c] underline decoration-[#4b809c]/50 underline-offset-4 hover:text-[#315d77]"
+            >
+              Quên mật khẩu?
+            </a>
+          )}
+
+          <p className="mt-8 text-center text-sm text-gray-600">
+            {isRegistering ? "Đã có tài khoản?" : "Chưa có tài khoản?"}{" "}
+            <button
+              type="button"
+              onClick={() => {
+                setIsRegistering((registering) => !registering);
+                setMessage("");
+              }}
+              className="font-semibold text-[#4b809c] underline underline-offset-4 hover:text-[#315d77]"
+            >
+              {isRegistering ? "Đăng nhập" : "Đăng ký"}
+            </button>
+          </p>
         </div>
       </section>
     </main>

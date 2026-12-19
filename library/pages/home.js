@@ -2,24 +2,48 @@ const Navbar = window.DataLessonNavbar;
 
 function HomeApp() {
   const [activeTab, setActiveTab] = React.useState("home");
-  const [user, setUser] = React.useState("Hotaru");
-  // const [user, setUser] = React.useState(() =>
-  //   window.DataLessonAuth
-  //     ? window.DataLessonAuth.getUser()
-  //     : localStorage.getItem("saved_user")
-  // );
-  const handleLogout = () => {
-    setUser(null);
+  const [user, setUser] = React.useState(null);
+  const [authLoading, setAuthLoading] = React.useState(true);
+  const [authError, setAuthError] = React.useState("");
+
+  React.useEffect(() => {
+    let isMounted = true;
+    const auth = window.DataLessonAuth;
+
+    if (!auth) {
+      setAuthError("Chưa khởi tạo được kết nối Supabase.");
+      setAuthLoading(false);
+      return () => {
+        isMounted = false;
+      };
+    }
+
+    auth.getCurrentProfile()
+      .then((profile) => {
+        if (isMounted) setUser(profile);
+      })
+      .catch((error) => {
+        if (isMounted) setAuthError(error.message);
+      })
+      .finally(() => {
+        if (isMounted) setAuthLoading(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    try {
+      await window.DataLessonAuth.signOut();
+      setUser(null);
+      setAuthError("");
+    } catch (error) {
+      setAuthError(error.message);
+    }
   };
-  // // 2. Thêm lại hàm xử lý đăng xuất
-  // const handleLogout = () => {
-  //   if (window.DataLessonAuth) {
-  //     window.DataLessonAuth.logout();
-  //   } else {
-  //     localStorage.removeItem("saved_user");
-  //   }
-  //   setUser(null);
-  // };
+
   const getLinkClass = (tab) =>
     activeTab === tab
       ? "text-blue-600 font-semibold"
@@ -49,14 +73,15 @@ function HomeApp() {
         >
           Giới thiệu
         </a> */}
-        {user ? (
-          
+        {authLoading ? (
+          <span className="text-sm text-gray-500">Đang kiểm tra tài khoản...</span>
+        ) : user ? (
           <div className="flex items-center gap-3">
             <a
               href="./dashboard/"
               className="flex items-center gap-2 text-lg gap-2 px-4 text-gray-700  hover:text-blue-600 transition"
             >
-              <span>{user}</span>
+              <span>{user.username}</span>
             </a>
 
             <button
@@ -92,6 +117,11 @@ function HomeApp() {
       </Navbar>
 
       <main className="max-w-6xl w-full mx-auto px-4 py-10">
+        {authError && (
+          <p role="alert" className="mb-4 text-sm text-red-600">
+            {authError}
+          </p>
+        )}
         {activeTab === "home" && (
           <div className="bg-white p-8 rounded-xl shadow-sm">
             <h1 className="text-3xl font-bold text-gray-800 mb-3">
