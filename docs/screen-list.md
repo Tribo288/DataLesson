@@ -15,22 +15,20 @@ Tài liệu này mô tả chi tiết các màn hình giao diện có trong dự 
 - **Đường dẫn:** `/login/index.html`
 - **Mô tả:** Giao diện cho phép người dùng đã có tài khoản nhập thông tin xác thực để truy cập vào hệ thống.
 - **Các thành phần chính:**
-  - Biểu mẫu nhập Email / Tên đăng nhập và Mật khẩu.
-  - Nút Xác nhận đăng nhập.
-  - Liên kết chuyển hướng sang trang Đăng ký nếu chưa có tài khoản.
+  - Biểu mẫu đăng nhập bằng Email và Mật khẩu.
+  - Nút chuyển đổi sang biểu mẫu Đăng ký trong cùng trang.
+  - Supabase Auth xác thực tài khoản; sau đăng nhập, trang chuyển về trang chủ.
 
-## 3. Màn hình Đăng ký (Register)
-- **Đường dẫn:** `/register/index.html`
-- **Mô tả:** Giao diện cho phép người dùng mới tạo tài khoản trên hệ thống.
+## 3. Đăng ký tài khoản
+- **Đường dẫn:** Biểu mẫu chuyển đổi trong `/login/index.html`.
+- **Mô tả:** Người dùng mới đăng ký tài khoản với Supabase Auth.
 - **Các thành phần chính:**
-  - Biểu mẫu nhập thông tin cá nhân (Tên, Email, Mật khẩu, Xác nhận mật khẩu).
-  - Nút Xác nhận đăng ký.
-  - Liên kết chuyển hướng về trang Đăng nhập nếu đã có tài khoản.
+  - Tên tài khoản, Email, Mật khẩu và Xác nhận mật khẩu.
+  - Thông báo xác nhận Email nếu dự án yêu cầu.
 
 ## 4. Màn hình Bảng điều khiển (Dashboard)
 - **Đường dẫn:** `/dashboard/index.html`
-- **Mô tả:** Giao diện quản lý cá nhân dành cho người dùng sau khi đăng nhập thành công, hiển thị thông tin học tập, tiến độ và dữ liệu liên quan.
+- **Mô tả:** Trang cá nhân yêu cầu phiên đăng nhập hợp lệ và đọc hồ sơ từ Supabase.
 - **Các thành phần chính:**
-  - Menu điều hướng bên trái hoặc thanh công cụ quản trị.
-  - Khu vực hiển thị thống kê tổng quan.
-  - Bảng hoặc danh sách quản lý dữ liệu cá nhân.
+  - Tên tài khoản và Email.
+  - Nút đăng xuất.
