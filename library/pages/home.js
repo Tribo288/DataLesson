@@ -130,7 +130,7 @@ function HomeApp() {
               className="block h-auto w-full"
             />
             <p className="mx-auto max-w-6xl px-8 py-6 text-gray-600">
-              Đây là trang chủ của dự án DataLesson. Bạn có thể đăng nhập hoặc đăng ký để truy cập các tính năng của dự án.
+              Đây là trang chủ dự án DataLesson. Bạn có thể đăng nhập hoặc đăng ký để truy cập các tính năng của dự án.
             </p>
           </div>
         )}
