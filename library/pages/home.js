@@ -116,19 +116,21 @@ function HomeApp() {
 
       </Navbar>
 
-      <main className="max-w-6xl w-full mx-auto px-4 py-10">
+      <main className="w-full mx-auto pt-0 pb-10">
         {authError && (
           <p role="alert" className="mb-4 text-sm text-red-600">
             {authError}
           </p>
         )}
         {activeTab === "home" && (
-          <div className="bg-white p-8 rounded-xl shadow-sm">
-            <h1 className="text-3xl font-bold text-gray-800 mb-3">
-              Chào mừng đến với DataLesson
-            </h1>
-            <p className="text-gray-600">
-              Đây là nội dung trang chủ nằm gọn trong home.js, tách biệt hoàn toàn với Navbar.
+          <div className="w-full bg-white shadow-sm">
+            <img
+              src="./assets/banners/banner_desktop.webp"
+              alt="DataLesson - Học cơ sở dữ liệu"
+              className="block h-auto w-full"
+            />
+            <p className="mx-auto max-w-6xl px-8 py-6 text-gray-600">
+              Đây là trang chủ của dự án DataLesson. Bạn có thể đăng nhập hoặc đăng ký để truy cập các tính năng của dự án.
             </p>
           </div>
         )}

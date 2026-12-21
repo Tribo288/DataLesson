@@ -1,3 +1,5 @@
+const ThemeToggle = window.DataLessonThemeToggle;
+
 const Navbar = ({
   rootPath = "./",
   showDefaultLinks = true,
@@ -13,13 +15,17 @@ const Navbar = ({
           DataLesson
         </a>
 
-        {/* Nút menu mobile */}
-        <button
-          className="md:hidden px-3 py-1 border rounded text-gray-600"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          {isOpen ? "Đóng" : "Menu"}
-        </button>
+        <div className="flex items-center gap-3">
+          <div className="md:hidden">
+            <ThemeToggle />
+          </div>
+          <button
+            className="md:hidden px-3 py-1 border rounded text-gray-600"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            {isOpen ? "Đóng" : "Menu"}
+          </button>
+        </div>
 
         {/* Menu máy tính */}
         <div className="hidden md:flex items-center gap-6">
@@ -32,6 +38,7 @@ const Navbar = ({
 
           {/* Chỗ này mỗi trang sẽ tự render khác nhau */}
           {children}
+          <ThemeToggle />
         </div>
       </div>
 

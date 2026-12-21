@@ -1,3 +1,5 @@
+const Navbar = window.DataLessonNavbar;
+
 function LoginApp() {
   const [isRegistering, setIsRegistering] = React.useState(false);
   const [accountInput, setAccountInput] = React.useState("");
@@ -68,8 +70,10 @@ function LoginApp() {
   };
 
   return (
-    <main className="min-h-screen bg-[#4b809c] md:flex">
-      <section className="flex min-h-[250px] flex-col items-center justify-center px-6 py-10 text-center text-white md:min-h-screen md:w-[42%] md:px-10">
+    <div>
+      <Navbar rootPath="../" showDefaultLinks={false} />
+      <main className="min-h-[calc(100vh-3.25rem)] bg-[#4b809c] md:flex">
+      <section className="flex min-h-[250px] flex-col items-center justify-center px-6 py-10 text-center text-white md:min-h-[calc(100vh-3.25rem)] md:w-[42%] md:px-10">
         <div className="mb-6 grid h-24 w-24 place-items-center rounded-3xl border border-white/30 bg-white/10 shadow-lg shadow-slate-900/10">
           <svg
             aria-hidden="true"
@@ -249,7 +253,8 @@ function LoginApp() {
           </p>
         </div>
       </section>
-    </main>
+      </main>
+    </div>
   );
 }
 

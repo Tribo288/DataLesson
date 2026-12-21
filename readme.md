@@ -24,7 +24,7 @@ DataLesson/
 ```
 
 - [library/scripts/auth.js](./library/scripts/auth.js): khởi tạo Supabase client; cung cấp đăng ký, đăng nhập, đọc hồ sơ và đăng xuất.
-- [library/scripts/darkmode.js](./library/scripts/darkmode.js): nút chuyển giao diện sáng/tối, ghi nhớ lựa chọn trên trình duyệt và áp dụng trên trang chủ, login, dashboard.
+- [library/scripts/darkmode.js](./library/scripts/darkmode.js): thành phần nút chuyển sáng/tối trên navbar; ghi nhớ lựa chọn trên trình duyệt và áp dụng trên trang chủ, login, dashboard.
 - [library/pages/auth.js](./library/pages/auth.js): giao diện form; gọi các hàm trong `DataLessonAuth`.
 - [library/pages/home.js](./library/pages/home.js): đọc phiên và hiển thị tài khoản trên trang chính.
 - [library/scripts/dashboard.js](./library/scripts/dashboard.js): kiểm tra phiên, hiển thị hồ sơ và đăng xuất.
@@ -50,7 +50,7 @@ Các trang chính, login và dashboard đều tải Supabase SDK rồi `library/
 
 ## 4. Giao diện tối
 
-Nút mặt trăng/mặt trời ở góc trên bên phải chuyển giữa giao diện sáng và tối. Lựa chọn được lưu trong `localStorage` riêng cho giao diện, dùng chung giữa các trang trên cùng nguồn gốc; nếu chưa có lựa chọn, trang theo cài đặt giao diện của hệ điều hành.
+Nút mặt trăng/mặt trời nằm trong navbar và chuyển giữa giao diện sáng/tối. Lựa chọn được lưu trong `localStorage` riêng cho giao diện, dùng chung giữa các trang trên cùng nguồn gốc; nếu chưa có lựa chọn, trang theo cài đặt giao diện của hệ điều hành.
 
 ## 5. Luồng đăng nhập
 
