@@ -1,0 +1,261 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, sans-serif;
+  background: #102e35;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.map-page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #83c24c;
+}
+
+.map-shell {
+  width: 100vw;
+  height: 100vh;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #83c24c;
+  box-shadow: none;
+}
+
+.map-stage {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: #83c24c;
+  isolation: isolate;
+}
+
+.map-background {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(38px, 4.8vw, 72px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.node img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.node--locked {
+  filter: brightness(0.42) saturate(0.48);
+  opacity: 0.88;
+}
+
+.node--completed {
+  filter: saturate(0.92) brightness(1);
+  pointer-events: auto;
+  transition:
+    filter 220ms ease,
+    transform 220ms ease;
+}
+
+.node--completed:hover,
+.node--completed:focus-visible {
+  z-index: 4;
+  filter:
+    brightness(1.12)
+    drop-shadow(0 8px 16px rgba(146, 255, 78, 0.52));
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.node--01 {
+  top: 12.3%;
+  left: 20.4%;
+}
+
+.node--02 {
+  top: 26.5%;
+  left: 12.2%;
+}
+
+.node--03 {
+  top: 34%;
+  left: 24%;
+}
+
+.node--04 {
+  top: 34.5%;
+  left: 40.3%;
+}
+
+.node--05 {
+  top: 39%;
+  left: 55%;
+}
+
+.node--06 {
+  top: 47.6%;
+  left: 67.6%;
+}
+
+.node--07 {
+  top: 50.8%;
+  left: 82.8%;
+}
+
+.node--active {
+  pointer-events: auto;
+  filter: drop-shadow(0 8px 12px rgba(37, 55, 18, 0.32));
+  transition:
+    filter 220ms ease,
+    transform 220ms ease;
+}
+
+.node .active-mascot {
+  position: absolute;
+  z-index: 3;
+  bottom: 56%;
+  left: 50%;
+  width: clamp(62px, 7vw, 104px);
+  height: auto;
+  object-fit: contain;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 6px 8px rgba(37, 55, 18, 0.34));
+  pointer-events: auto;
+  transition:
+    filter 220ms ease,
+    transform 220ms ease;
+}
+
+.node--active:hover .active-mascot,
+.node--active:focus-visible .active-mascot {
+  filter:
+    brightness(1.1)
+    drop-shadow(0 8px 14px rgba(146, 255, 78, 0.48));
+  transform: translateX(-50%) scale(1.08);
+}
+
+.node--active:hover,
+.node--active:focus-visible {
+  z-index: 4;
+  filter:
+    brightness(1.12)
+    drop-shadow(0 8px 16px rgba(146, 255, 78, 0.52));
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+.node--chest {
+  appearance: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: brightness(0.35) saturate(0.72);
+  transition:
+    filter 220ms ease,
+    transform 220ms ease;
+}
+
+.node--chest.node--locked {
+  pointer-events: none;
+  cursor: not-allowed;
+  filter: brightness(0.42) saturate(0.48);
+  opacity: 0.88;
+}
+
+.chest--01 {
+  top: 13.34%;
+  left: 6.65%;
+}
+
+.chest--02 {
+  top: 26.8%;
+  left: 78.7%;
+}
+
+.node--chest img {
+  position: relative;
+  z-index: 2;
+  transition: filter 220ms ease;
+}
+
+.chest-glow {
+  position: absolute;
+  z-index: 1;
+  inset: 15%;
+  border-radius: 50%;
+  opacity: 0;
+  background: rgba(255, 218, 82, 0.68);
+  filter: blur(18px);
+  transform: scale(0.7);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.node--chest:hover,
+.node--chest:focus-visible {
+  z-index: 4;
+  filter: brightness(1.16) saturate(1.12)
+    drop-shadow(0 10px 18px rgba(255, 197, 50, 0.48));
+  transform: translate(-50%, -50%) scale(1.14);
+  outline: none;
+}
+
+.node--chest:hover .chest-glow,
+.node--chest:focus-visible .chest-glow {
+  opacity: 1;
+  transform: scale(1.18);
+}
+
+.node--chest:focus-visible {
+  box-shadow: 0 0 0 4px rgba(255, 239, 169, 0.82);
+}
+
+@media (max-width: 680px) {
+  .node {
+    width: clamp(34px, 10vw, 48px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node--chest,
+  .node--chest img,
+  .node--active,
+  .node--completed,
+  .chest-glow {
+    transition: none;
+  }
+}
