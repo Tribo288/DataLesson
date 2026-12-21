@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demo bản đồ học tập</title>
+    <link rel="stylesheet" href="./css/map-demo.css" />
+  </head>
+  <body>
+    <main class="map-page">
+      <section class="map-shell" aria-label="Bản đồ học tập">
+        <div class="map-stage">
+          <img
+            class="map-background"
+            src="./map/map-bg-enhanced.webp"
+            alt=""
+          />
+
+          <div class="node node--locked node--01" aria-label="Bài chưa hoàn thành">
+            <img src="./map/node-locked.webp" alt="" />
+          </div>
+          <div class="node node--locked node--02" aria-label="Bài chưa hoàn thành">
+            <img src="./map/node-locked.webp" alt="" />
+          </div>
+          <div class="node node--locked node--03" aria-label="Bài chưa hoàn thành">
+            <img src="./map/node-locked.webp" alt="" />
+          </div>
+          <div class="node node--active node--04" aria-label="Bài đang mở">
+            <img src="./map/node-active.webp" alt="" />
+            <img
+              class="active-mascot"
+              src="./mascot/mascot-idle.webp"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+
+          <div class="node node--completed node--05" aria-label="Bài đã hoàn thành">
+            <img src="./map/node-completed.webp" alt="" />
+          </div>
+          <div class="node node--completed node--06" aria-label="Bài đã hoàn thành">
+            <img src="./map/node-completed.webp" alt="" />
+          </div>
+          <div class="node node--completed node--07" aria-label="Bài đã hoàn thành">
+            <img src="./map/node-completed.webp" alt="" />
+          </div>
+
+          <button class="node node--chest node--locked chest--01" type="button" aria-label="Rương bị khóa" aria-disabled="true" disabled>
+            <span class="chest-glow" aria-hidden="true"></span>
+            <img src="./map/node-chest.webp" alt="" />
+          </button>
+
+          <button class="node node--chest node--locked chest--02" type="button" aria-label="Rương bị khóa" aria-disabled="true" disabled>
+            <span class="chest-glow" aria-hidden="true"></span>
+            <img src="./map/node-chest.webp" alt="" />
+          </button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
