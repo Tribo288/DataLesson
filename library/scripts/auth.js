@@ -22,7 +22,7 @@ async function readProfile(userId) {
   const { data, error } = await supabaseClient
     .schema("public")
     .from("auth")
-    .select("id, username, email")
+    .select("id, username, email, role, class, diembt, chuoi, diembg")
     .eq("auth_user_id", userId)
     .single();
 
