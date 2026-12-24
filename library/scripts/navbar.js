@@ -11,7 +11,7 @@ const Navbar = ({
     <nav className="bg-white shadow-sm sticky top-0 z-50">
       <div className="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
         {/* Logo - trang nào cũng giống nhau */}
-        <a href={rootPath} className="text-xl font-bold text-blue-600">
+        <a href={rootPath} className="text-xl font-bold text-[#176b5b]">
           DataLesson
         </a>
 
@@ -20,7 +20,7 @@ const Navbar = ({
             <ThemeToggle />
           </div>
           <button
-            className="md:hidden px-3 py-1 border rounded text-gray-600"
+            className="md:hidden px-3 py-1 border rounded text-gray-600 focus:outline-none focus:ring-2 focus:ring-[#176b5b]"
             onClick={() => setIsOpen(!isOpen)}
           >
             {isOpen ? "Đóng" : "Menu"}
@@ -31,8 +31,8 @@ const Navbar = ({
         <div className="hidden md:flex items-center gap-6">
           {showDefaultLinks && (
             <>
-              <a href={`${rootPath}#home`} className="text-gray-600 hover:text-blue-600">Trang chủ</a>
-              <a href={`${rootPath}#about`} className="text-gray-600 hover:text-blue-600">Giới thiệu</a>
+              <a href={`${rootPath}#home`} className="text-gray-600 hover:text-[#176b5b]">Trang chủ</a>
+              <a href={`${rootPath}#about`} className="text-gray-600 hover:text-[#176b5b]">Giới thiệu</a>
             </>
           )}
 

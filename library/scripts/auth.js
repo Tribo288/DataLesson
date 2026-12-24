@@ -81,11 +81,11 @@ function saveSession(result) {
   if (typeof result.sessionToken !== "string" || !result.sessionToken) {
     throw new Error("API không trả về phiên đăng nhập hợp lệ.");
   }
-  window.sessionStorage.setItem(DATALESSON_SESSION_KEY, result.sessionToken);
+  window.localStorage.setItem(DATALESSON_SESSION_KEY, result.sessionToken);
 }
 
 function getSessionToken() {
-  return window.sessionStorage.getItem(DATALESSON_SESSION_KEY);
+  return window.localStorage.getItem(DATALESSON_SESSION_KEY);
 }
 
 function toClientProfile(profile) {
@@ -143,7 +143,7 @@ window.DataLessonAuth = {
       return toClientProfile(result.profile);
     } catch (error) {
       if (error.code === "SESSION_EXPIRED") {
-        window.sessionStorage.removeItem(DATALESSON_SESSION_KEY);
+        window.localStorage.removeItem(DATALESSON_SESSION_KEY);
         return null;
       }
       throw error;
@@ -160,7 +160,7 @@ window.DataLessonAuth = {
         sessionToken,
       });
     } finally {
-      window.sessionStorage.removeItem(DATALESSON_SESSION_KEY);
+      window.localStorage.removeItem(DATALESSON_SESSION_KEY);
     }
   },
 };
