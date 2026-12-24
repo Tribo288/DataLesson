@@ -16,7 +16,7 @@ function DashboardApp() {
     const auth = window.DataLessonAuth;
 
     if (!auth) {
-      setError("Chưa khởi tạo được kết nối Supabase.");
+      setError("Chưa khởi tạo được kết nối dịch vụ tài khoản.");
       setIsLoading(false);
       return;
     }

@@ -16,7 +16,7 @@ function LoginApp() {
     const auth = window.DataLessonAuth;
 
     if (!auth) {
-      setMessage("Chưa khởi tạo được kết nối Supabase. Hãy kiểm tra cấu hình.");
+      setMessage("Chưa khởi tạo được kết nối dịch vụ tài khoản.");
       setMessageType("error");
       return;
     }
@@ -48,13 +48,13 @@ function LoginApp() {
       }
 
       await auth.signIn({
-        email: accountInput,
+        username: accountInput,
         password: passwordInput,
       });
       window.location.href = "../index.html";
     } catch (error) {
       if (error instanceof TypeError) {
-        setMessage("Không thể kết nối Supabase. Hãy kiểm tra kết nối mạng.");
+        setMessage("Không thể kết nối Apps Script API. Kiểm tra URL, quyền Anyone, CORS và phiên bản Web App đã triển khai.");
         setMessageType("error");
         return;
       }
@@ -104,13 +104,13 @@ function LoginApp() {
                 htmlFor="account"
                 className="mb-3 block font-serif text-sm font-medium uppercase tracking-wide text-gray-500"
               >
-                {isRegistering ? "Tên tài khoản" : "Email"}
+                Tên tài khoản
               </label>
               <input
                 id="account"
                 name="account"
-                type={isRegistering ? "text" : "email"}
-                autoComplete={isRegistering ? "username" : "email"}
+                type="text"
+                autoComplete="username"
                 required
                 value={accountInput}
                 onChange={(event) => {
@@ -158,6 +158,7 @@ function LoginApp() {
                   name="password"
                   type={showPassword ? "text" : "password"}
                   autoComplete={isRegistering ? "new-password" : "current-password"}
+                  minLength={isRegistering ? 8 : undefined}
                   required
                   value={passwordInput}
                   onChange={(event) => {

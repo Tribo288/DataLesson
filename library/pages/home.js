@@ -11,7 +11,7 @@ function HomeApp() {
     const auth = window.DataLessonAuth;
 
     if (!auth) {
-      setAuthError("Chưa khởi tạo được kết nối Supabase.");
+      setAuthError("Chưa khởi tạo được kết nối dịch vụ tài khoản.");
       setAuthLoading(false);
       return () => {
         isMounted = false;

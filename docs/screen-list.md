@@ -15,20 +15,20 @@ Tài liệu này mô tả chi tiết các màn hình giao diện có trong dự 
 - **Đường dẫn:** `/login/index.html`
 - **Mô tả:** Giao diện cho phép người dùng đã có tài khoản nhập thông tin xác thực để truy cập vào hệ thống.
 - **Các thành phần chính:**
-  - Biểu mẫu đăng nhập bằng Email và Mật khẩu.
+  - Biểu mẫu đăng nhập bằng Tên tài khoản và Mật khẩu.
   - Nút chuyển đổi sang biểu mẫu Đăng ký trong cùng trang.
-  - Supabase Auth xác thực tài khoản; sau đăng nhập, trang chuyển về trang chủ.
+  - Apps Script API xác thực bằng email và mật khẩu; sau đăng nhập, trang chuyển về trang chủ.
 
 ## 3. Đăng ký tài khoản
 - **Đường dẫn:** Biểu mẫu chuyển đổi trong `/login/index.html`.
-- **Mô tả:** Người dùng mới đăng ký tài khoản với Supabase Auth.
+- **Mô tả:** Người dùng mới đăng ký tài khoản qua Apps Script API và lưu hồ sơ vào tab `MockAPI`.
 - **Các thành phần chính:**
   - Tên tài khoản, Email, Mật khẩu và Xác nhận mật khẩu.
-  - Thông báo xác nhận Email nếu dự án yêu cầu.
+  - Kiểm tra tên tài khoản và email đã được sử dụng chưa.
 
 ## 4. Màn hình Bảng điều khiển (Dashboard)
 - **Đường dẫn:** `/dashboard/index.html`
-- **Mô tả:** Trang cá nhân yêu cầu phiên đăng nhập hợp lệ và đọc hồ sơ từ Supabase.
+- **Mô tả:** Trang cá nhân yêu cầu phiên đăng nhập hợp lệ và đọc hồ sơ qua Apps Script API.
 - **Các thành phần chính:**
   - Tên tài khoản và Email.
   - Nút đăng xuất.
