@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+python-multipart
+pymupdf
+python-docx
+supabase
+google-genai
+pydantic
+python-dotenv
