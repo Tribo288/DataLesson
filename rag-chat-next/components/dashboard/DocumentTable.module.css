@@ -1,0 +1,227 @@
+.card {
+  overflow: hidden;
+  border: 1px solid #dce5f0;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgb(23 43 77 / 5%);
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px;
+}
+
+.title {
+  margin: 0;
+  color: #173c77;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.description {
+  margin: 5px 0 0;
+  color: #647995;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.count {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #edf4ff;
+  color: #315b91;
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border-top: 1px solid #e8eef5;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  padding: 12px 16px;
+  background: #f8fbff;
+  color: #718198;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  padding-left: 24px;
+}
+
+.table th:last-child,
+.table td:last-child {
+  padding-right: 24px;
+}
+
+.table td {
+  padding: 14px 16px;
+  border-top: 1px solid #edf1f6;
+  color: #435b76;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.filename {
+  max-width: 280px;
+  overflow: hidden;
+  color: #203d60 !important;
+  font-weight: 650;
+  text-overflow: ellipsis;
+}
+
+.format {
+  display: inline-flex;
+  min-width: 42px;
+  justify-content: center;
+  padding: 4px 7px;
+  border: 1px solid #dce6f2;
+  border-radius: 6px;
+  background: #f8fbff;
+  color: #476583;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.statusReady {
+  background: #e9f7ef;
+  color: #187347;
+}
+
+.statusProcessing {
+  background: #fff5df;
+  color: #896219;
+}
+
+.statusFailed {
+  background: #fff0ef;
+  color: #a43832;
+}
+
+.statusUnknown {
+  background: #eef2f6;
+  color: #566a80;
+}
+
+.date {
+  color: #718198 !important;
+}
+
+.actionCell {
+  text-align: right;
+}
+
+.deleteButton {
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid #f0c8c5;
+  border-radius: 8px;
+  background: #fff;
+  color: #a43832;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: #fff3f2;
+}
+
+.deleteButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.emptyState {
+  display: flex;
+  min-height: 150px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px;
+  border-top: 1px solid #e8eef5;
+  color: #718198;
+  font-size: 14px;
+  text-align: center;
+}
+
+.spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #d8e5f4;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin 700ms linear infinite;
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .heading {
+    align-items: flex-start;
+    padding: 18px;
+  }
+
+  .table th:first-child,
+  .table td:first-child {
+    padding-left: 18px;
+  }
+
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

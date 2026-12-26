@@ -1,0 +1,66 @@
+.message {
+  display: flex;
+  max-width: 90%;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.assistant {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+.bubble {
+  padding: 10px 13px;
+  border-radius: 15px;
+  background: #e7f0ff;
+  color: #1a355a;
+  font-size: 14px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.user .bubble {
+  border-bottom-right-radius: 5px;
+  background: #2563eb;
+  color: #fff;
+}
+
+.assistant .bubble {
+  border-bottom-left-radius: 5px;
+}
+
+.error {
+  background: #fff1f0;
+  color: #8c2823;
+}
+
+.content {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.source {
+  max-width: 100%;
+  overflow: hidden;
+  padding: 4px 8px;
+  border: 1px solid #d5e2f2;
+  border-radius: 999px;
+  background: #fff;
+  color: #365878;
+  font-size: 11px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
