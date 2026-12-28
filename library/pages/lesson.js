@@ -97,7 +97,7 @@ function LessonMapApp() {
       </header>
 
       <div className="p-4 sm:p-7 lg:p-9">
-        <div className="relative isolate aspect-[16/9] min-h-[280px] w-full overflow-hidden rounded-xl bg-[#83c24c] sm:min-h-[360px]">
+        <div className="learning-map-ground relative isolate aspect-[16/9] min-h-[280px] w-full overflow-hidden rounded-xl sm:min-h-[360px]">
           <div
             className="absolute inset-0 transition-transform duration-200 motion-reduce:transition-none"
             style={{ transform: `scale(${zoom / 100})` }}

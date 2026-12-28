@@ -1,5 +1,6 @@
 const Navbar = window.DataLessonNavbar;
 const LessonMap = window.DataLessonLessonContent;
+const PracticeWorkspace = window.DataLessonPracticeContent;
 
 function DashboardApp() {
   const [profile, setProfile] = React.useState(null);
@@ -7,8 +8,10 @@ function DashboardApp() {
   const [error, setError] = React.useState("");
   const [isSidebarOpen, setIsSidebarOpen] = React.useState(true);
   const [activeSection, setActiveSection] = React.useState(
-    new URLSearchParams(window.location.search).get("view") === "lesson"
-      ? "lesson"
+    ["lesson", "practice"].includes(
+      new URLSearchParams(window.location.search).get("view")
+    )
+      ? new URLSearchParams(window.location.search).get("view")
       : "account"
   );
 
@@ -56,6 +59,7 @@ function DashboardApp() {
           id: "practice",
           label: "Thực hành",
           shortLabel: "TH",
+          section: "practice",
         },
       ],
     },
@@ -200,6 +204,14 @@ function DashboardApp() {
               ) : (
                 <p role="alert" className="rounded-xl bg-white p-6 text-red-600">
                   Không thể tải nội dung bài giảng.
+                </p>
+              )
+            ) : activeSection === "practice" ? (
+              PracticeWorkspace ? (
+                <PracticeWorkspace />
+              ) : (
+                <p role="alert" className="rounded-xl bg-white p-6 text-red-600">
+                  Không thể tải khu vực thực hành.
                 </p>
               )
             ) : (

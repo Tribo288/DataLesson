@@ -100,7 +100,7 @@ function LoginApp() {
   };
 
   return (
-    <main className="relative flex min-h-dvh flex-col bg-[#176b5b] md:flex-row">
+    <main className="relative flex min-h-dvh flex-col app-primary-bg md:flex-row">
       <header className="absolute right-4 top-4 z-10 flex items-center gap-2 sm:right-6 sm:top-6">
         <a
           href="../index.html"
@@ -125,14 +125,14 @@ function LoginApp() {
           </svg>
         </div>
         <p className="text-2xl font-bold tracking-[0.12em] sm:text-3xl">DATALESSON</p>
-        <p className="mt-3 max-w-xs text-sm leading-6 text-white/85 sm:text-base">
+        <p className="app-primary-contrast-muted mt-3 max-w-xs text-sm leading-6 sm:text-base">
           Học cơ sở dữ liệu theo cách trực quan và tương tác
         </p>
       </section>
 
       <section className="login-form-panel flex flex-1 items-center justify-center rounded-t-3xl bg-white px-6 pb-12 pt-10 md:min-h-dvh md:rounded-l-3xl md:rounded-tr-none md:px-12 md:pb-12 md:pt-24 lg:px-20">
         <div className="w-full max-w-md">
-          <h1 className="login-heading mb-8 text-center text-3xl font-bold tracking-tight text-[#163c37] sm:text-4xl">
+          <h1 className="login-heading mb-8 text-center text-3xl font-bold tracking-tight app-heading sm:text-4xl">
             {isRegistering ? "Đăng ký tài khoản" : "Đăng nhập"}
           </h1>
 
@@ -155,7 +155,7 @@ function LoginApp() {
                   setAccountInput(event.target.value);
                   setMessage("");
                 }}
-                className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#176b5b] focus:ring-2 focus:ring-[#176b5b]/20"
+                className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none transition placeholder:text-gray-400 app-focus-primary"
               />
             </div>
 
@@ -178,7 +178,7 @@ function LoginApp() {
                     setEmailInput(event.target.value);
                     setMessage("");
                   }}
-                  className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#176b5b] focus:ring-2 focus:ring-[#176b5b]/20"
+                  className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none transition placeholder:text-gray-400 app-focus-primary"
                 />
               </div>
             )}
@@ -203,13 +203,13 @@ function LoginApp() {
                     setPasswordInput(event.target.value);
                     setMessage("");
                   }}
-                  className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 pr-16 text-base text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#176b5b] focus:ring-2 focus:ring-[#176b5b]/20"
+                  className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 pr-16 text-base text-gray-900 outline-none transition placeholder:text-gray-400 app-focus-primary"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
                   aria-label={showPassword ? "Ẩn mật khẩu" : "Hiện mật khẩu"}
-                  className="login-link absolute inset-y-0 right-1 grid min-h-11 min-w-11 place-items-center rounded-md px-2 text-sm font-semibold text-[#176b5b] hover:text-[#0f4e43] focus:outline-none focus:ring-2 focus:ring-[#176b5b]/40"
+                  className="login-link app-primary-text-hover absolute inset-y-0 right-1 grid min-h-11 min-w-11 place-items-center rounded-md px-2 text-sm font-semibold app-primary-text app-focus-primary focus:outline-none"
                 >
                   {showPassword ? "Ẩn" : "Hiện"}
                 </button>
@@ -240,7 +240,7 @@ function LoginApp() {
                     setConfirmPassword(event.target.value);
                     setMessage("");
                   }}
-                  className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#176b5b] focus:ring-2 focus:ring-[#176b5b]/20"
+                  className="login-input h-12 w-full rounded-lg border border-gray-300 bg-white px-3 text-base text-gray-900 outline-none transition placeholder:text-gray-400 app-focus-primary"
                 />
               </div>
             )}
@@ -256,7 +256,7 @@ function LoginApp() {
                   type="checkbox"
                   checked={rememberPassword}
                   onChange={(event) => setRememberPassword(event.target.checked)}
-                  className="h-4 w-4 rounded border-gray-300 accent-[#176b5b]"
+                  className="app-accent h-4 w-4 rounded border-gray-300"
                 />
                 Ghi nhớ tài khoản và mật khẩu
               </label>
@@ -280,7 +280,7 @@ function LoginApp() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full rounded-lg bg-[#176b5b] px-5 py-3.5 text-base font-bold text-white transition hover:bg-[#12584b] focus:outline-none focus:ring-4 focus:ring-[#176b5b]/30 disabled:cursor-wait disabled:opacity-70"
+              className="app-primary-button w-full rounded-lg px-5 py-3.5 text-base font-bold text-white transition focus:outline-none app-focus-primary disabled:cursor-wait disabled:opacity-70"
             >
               {isSubmitting
                 ? "Đang xử lý..."
@@ -293,7 +293,7 @@ function LoginApp() {
           {!isRegistering && (
             <a
               href="#forgot-password"
-              className="login-link mx-auto mt-6 block w-fit text-sm font-semibold text-[#176b5b] underline decoration-[#176b5b]/50 underline-offset-4 hover:text-[#0f4e43]"
+              className="login-link app-primary-text-hover mx-auto mt-6 block w-fit text-sm font-semibold app-primary-text underline underline-offset-4"
             >
               Quên mật khẩu?
             </a>
@@ -307,7 +307,7 @@ function LoginApp() {
                 setIsRegistering((registering) => !registering);
                 setMessage("");
               }}
-              className="login-link font-semibold text-[#176b5b] underline underline-offset-4 hover:text-[#0f4e43]"
+              className="login-link app-primary-text-hover font-semibold app-primary-text underline underline-offset-4"
             >
               {isRegistering ? "Đăng nhập" : "Đăng ký"}
             </button>

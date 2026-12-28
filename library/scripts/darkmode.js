@@ -6,6 +6,13 @@
 
   function applyTheme(theme, savePreference = false) {
     document.documentElement.dataset.theme = theme;
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    window.requestAnimationFrame(() => {
+      const pageColor = getComputedStyle(document.documentElement)
+        .getPropertyValue("--color-page")
+        .trim();
+      if (themeColor && pageColor) themeColor.content = pageColor;
+    });
     if (savePreference) {
       localStorage.setItem(preferenceKey, theme);
     }
@@ -47,7 +54,7 @@
           ? "Chuyển sang giao diện sáng"
           : "Chuyển sang giao diện tối",
         className:
-          "grid h-11 w-11 place-items-center rounded-lg border border-gray-300 bg-white text-gray-700 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[#176b5b] darkmode-toggle",
+          "grid h-11 w-11 place-items-center rounded-lg border transition focus:outline-none focus:ring-2 darkmode-toggle theme-toggle",
       },
       React.createElement(
         "svg",
@@ -73,95 +80,4 @@
     );
   };
 
-  const style = document.createElement("style");
-  style.textContent = `
-    html[data-theme="dark"] {
-      color-scheme: dark;
-    }
-
-    html[data-theme="dark"] body {
-      background-color: #0f172a !important;
-      color: #e2e8f0;
-    }
-
-    html[data-theme="dark"] .bg-white {
-      background-color: #1e293b !important;
-    }
-
-    html[data-theme="dark"] .bg-gray-100 {
-      background-color: #0f172a !important;
-    }
-
-    html[data-theme="dark"] .bg-\\[\\#e8f0fd\\] {
-      background-color: #0f172a !important;
-    }
-
-    html[data-theme="dark"] .text-gray-900,
-    html[data-theme="dark"] .text-gray-800,
-    html[data-theme="dark"] .text-gray-700,
-    html[data-theme="dark"] .text-gray-600,
-    html[data-theme="dark"] .text-gray-500,
-    html[data-theme="dark"] .text-\\[\\#263e5e\\] {
-      color: #e2e8f0 !important;
-    }
-
-    html[data-theme="dark"] .border-gray-300,
-    html[data-theme="dark"] .border-t {
-      border-color: #475569 !important;
-    }
-
-    html[data-theme="dark"] input {
-      color: #f8fafc !important;
-    }
-
-    html[data-theme="dark"] .darkmode-toggle {
-      border-color: #475569;
-      background: #1e293b;
-      color: #f8fafc;
-    }
-
-    html[data-theme="dark"] .login-form-panel {
-      background-color: #1e293b !important;
-    }
-
-    html[data-theme="dark"] .login-heading,
-    html[data-theme="dark"] .login-label,
-    html[data-theme="dark"] .login-muted {
-      color: #e2e8f0 !important;
-    }
-
-    html[data-theme="dark"] .login-input {
-      border-color: #475569 !important;
-      background-color: #0f172a !important;
-      color: #f8fafc !important;
-    }
-
-    html[data-theme="dark"] .login-input:focus {
-      border-color: #5eead4 !important;
-      --tw-ring-color: rgb(94 234 212 / 0.25);
-    }
-
-    html[data-theme="dark"] .login-link {
-      color: #5eead4 !important;
-    }
-
-    html[data-theme="dark"] .login-link:hover {
-      color: #99f6e4 !important;
-    }
-
-    html[data-theme="dark"] .login-message {
-      border-color: #475569;
-      background-color: #0f172a;
-      color: #e2e8f0;
-    }
-
-    html[data-theme="dark"] .login-form-panel button[type="submit"] {
-      background-color: #0f766e;
-    }
-
-    html[data-theme="dark"] .login-form-panel button[type="submit"]:hover {
-      background-color: #115e59;
-    }
-  `;
-  document.head.appendChild(style);
 })();
