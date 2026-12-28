@@ -1,5 +1,6 @@
 const SHEET_NAME = "MockAPI";
-const PASSWORD_ITERATIONS = 20000;
+const PASSWORD_ITERATIONS = 1;
+const LEGACY_PASSWORD_ITERATIONS = 20000;
 const SESSION_TTL_SECONDS = 21600;
 const REQUIRED_COLUMNS = [
   "id",
@@ -254,25 +255,39 @@ function sessionKey(token) {
 function createPasswordRecord(password) {
   const salt = Utilities.getUuid() + Utilities.getUuid();
   const hash = derivePassword(password, salt);
-  return `pbkdf2_sha256$${PASSWORD_ITERATIONS}$${salt}$${hash}`;
+  return `sha256$${PASSWORD_ITERATIONS}$${salt}$${hash}`;
 }
 
 function verifyPassword(password, storedRecord) {
   const parts = storedRecord.split("$");
-  if (
-    parts.length !== 4 ||
-    parts[0] !== "pbkdf2_sha256" ||
-    Number(parts[1]) !== PASSWORD_ITERATIONS
-  ) {
-    return false;
+  if (parts.length === 4 && parts[0] === "sha256") {
+    if (Number(parts[1]) !== PASSWORD_ITERATIONS) return false;
+    return constantTimeEqual(parts[3], derivePassword(password, parts[2]));
   }
-  return constantTimeEqual(parts[3], derivePassword(password, parts[2]));
+  if (
+    parts.length === 4 &&
+    parts[0] === "pbkdf2_sha256" &&
+    Number(parts[1]) === LEGACY_PASSWORD_ITERATIONS
+  ) {
+    return constantTimeEqual(
+      parts[3],
+      deriveLegacyPassword(password, parts[2])
+    );
+  }
+  return false;
 }
 
 function verifyAndMigratePassword(password, user, table) {
   const storedPassword = String(user.password || "");
-  if (verifyPassword(password, storedPassword)) return true;
-  if (!storedPassword || storedPassword !== password) return false;
+  if (storedPassword.startsWith("sha256$")) {
+    return verifyPassword(password, storedPassword);
+  }
+
+  const legacyMatch =
+    storedPassword.startsWith("pbkdf2_sha256$")
+      ? verifyPassword(password, storedPassword)
+      : storedPassword === password;
+  if (!legacyMatch) return false;
 
   const upgradedPassword = createPasswordRecord(password);
   const lock = LockService.getScriptLock();
@@ -284,9 +299,12 @@ function verifyAndMigratePassword(password, user, table) {
       passwordColumn
     );
     const currentPassword = String(passwordCell.getValue() || "");
-    if (currentPassword === password) {
+    if (
+      currentPassword === password ||
+      currentPassword.startsWith("pbkdf2_sha256$")
+    ) {
       passwordCell.setValue(upgradedPassword);
-      return true;
+      return verifyPassword(password, upgradedPassword);
     }
     return verifyPassword(password, currentPassword);
   } finally {
@@ -303,7 +321,11 @@ function migrateExistingPasswords() {
     let migratedCount = 0;
     table.users.forEach((user) => {
       const password = String(user.password || "");
-      if (password && !password.startsWith("pbkdf2_sha256$")) {
+      if (
+        password &&
+        !password.startsWith("sha256$") &&
+        !password.startsWith("pbkdf2_sha256$")
+      ) {
         table.sheet
           .getRange(user.__rowNumber, passwordColumn)
           .setValue(createPasswordRecord(password));
@@ -320,13 +342,27 @@ function migrateExistingPasswords() {
 function derivePassword(password, salt) {
   const passwordBytes = Utilities.newBlob(password).getBytes();
   const saltBytes = Utilities.newBlob(salt).getBytes();
+  const digest = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    saltBytes.concat(passwordBytes)
+  );
+  return Utilities.base64Encode(digest.map((byte) => byte & 255));
+}
+
+function deriveLegacyPassword(password, salt) {
+  const passwordBytes = Utilities.newBlob(password).getBytes();
+  const saltBytes = Utilities.newBlob(salt).getBytes();
   let block = Utilities.computeHmacSha256Signature(
     saltBytes.concat([0, 0, 0, 1]),
     passwordBytes
   );
   const derived = block.map((byte) => byte & 255);
 
-  for (let iteration = 1; iteration < PASSWORD_ITERATIONS; iteration += 1) {
+  for (
+    let iteration = 1;
+    iteration < LEGACY_PASSWORD_ITERATIONS;
+    iteration += 1
+  ) {
     block = Utilities.computeHmacSha256Signature(block, passwordBytes);
     for (let index = 0; index < derived.length; index += 1) {
       derived[index] ^= block[index] & 255;

@@ -9,24 +9,30 @@ DataLesson dùng React qua CDN và Google Apps Script Web App để đăng ký, 
 ```text
 DataLesson/
 ├── index.html
-├── login/
-│   └── index.html
-├── dashboard/
-│   └── index.html
+├── assets/
+│   ├── badges/
+│   ├── banners/
+│   ├── css/
+│   ├── house/
+│   ├── icons/
+│   ├── images/
+│   ├── map/
+│   └── mascot/
 ├── apps-script/
 │   └── Code.gs
-├── supabase-auth.sql
-├── supabase-learning-profile.sql
-└── library/
-    ├── pages/
-    │   ├── auth.js
-    │   ├── home.js
-    │   └── lesson.js
-    └── scripts/
-        ├── auth.js
-        ├── darkmode.js
-        ├── dashboard.js
-        └── navbar.js
+├── dashboard/
+│   └── index.html
+├── demos/
+│   ├── map-demo.html
+│   └── map-demo.css
+├── docs/
+├── library/
+│   ├── css/
+│   ├── pages/
+│   └── scripts/
+├── login/
+│   └── index.html
+└── readme.md
 ```
 
 - [apps-script/Code.gs](./apps-script/Code.gs): API server; kiểm tra tài khoản trùng, xác thực mật khẩu, cấp phiên và chỉ trả hồ sơ đã loại bỏ trường `password`.
@@ -36,7 +42,9 @@ DataLesson/
 - [library/scripts/dashboard.js](./library/scripts/dashboard.js): kiểm tra phiên, hiển thị hồ sơ và đăng xuất.
 - [library/pages/lesson.js](./library/pages/lesson.js): bản đồ bài giảng React hiển thị trong dashboard, có điều khiển phóng to/thu nhỏ.
 - [library/scripts/darkmode.js](./library/scripts/darkmode.js): nút giao diện sáng/tối; lưu lựa chọn riêng trong `localStorage`.
-- `supabase-auth.sql` và `supabase-learning-profile.sql`: migration Supabase cũ, giữ lại làm tài liệu lịch sử; các trang hiện tại không tải hay gọi Supabase.
+- `assets/`: hình ảnh, biểu tượng, stylesheet và tài nguyên giao diện.
+- `demos/`: trang demo bản đồ và stylesheet độc lập của demo.
+- `docs/`: tài liệu mô tả và phân công dự án.
 
 ## 2. Thiết lập Google Sheet và Apps Script
 
@@ -48,7 +56,7 @@ DataLesson/
    ```
 
 3. Mở **Extensions → Apps Script**, chép nội dung [apps-script/Code.gs](./apps-script/Code.gs) vào dự án Apps Script gắn với Sheet.
-4. Nếu tab đã có mật khẩu dạng văn bản thường, chạy `migrateExistingPasswords()` một lần trong Apps Script Editor và cấp quyền. Hàm này băm các giá trị chưa được băm trong cột `password`; không chạy nếu dữ liệu hiện có là hash do một hệ thống khác tạo. Tài khoản Supabase cũ không tự chuyển sang Sheet.
+4. Nếu tab đã có mật khẩu dạng văn bản thường, chạy `migrateExistingPasswords()` một lần trong Apps Script Editor và cấp quyền. Hàm này băm các giá trị chưa được băm trong cột `password`; không chạy nếu dữ liệu hiện có là hash do một hệ thống khác tạo.
 5. Chọn **Deploy → New deployment → Web app**. Đặt **Execute as** là tài khoản sở hữu Sheet và quyền truy cập là **Anyone** để trình duyệt có thể gọi API. Đây là API công khai; chỉ dùng dữ liệu demo.
 6. URL `/exec` được khai báo trong `library/scripts/auth.js`. Nếu tạo deployment khác, cập nhật URL tại file này.
 
@@ -72,7 +80,7 @@ Các trường sheet `lop`, `diem1`, `diem2` được chuyển lần lượt th�
 
 Phục vụ thư mục bằng Live Server hoặc một web server tĩnh. Các trang tải React, ReactDOM, Babel Standalone và Tailwind qua CDN; `library/scripts/auth.js` được nạp trước component Babel để `window.DataLessonAuth` sẵn sàng.
 
-Luồng tài khoản không cần SDK Supabase. Đăng ký không gửi email xác nhận; nút “Quên mật khẩu?” hiện chưa được nối với API.
+Đăng ký không gửi email xác nhận; nút “Quên mật khẩu?” hiện chưa được nối với API.
 
 ## 5. Các phần giao diện khác
 
