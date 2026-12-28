@@ -120,3 +120,7 @@ document.addEventListener('keydown', (e) => {
     toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
   }
 });
+const pathEl = document.getElementById('currentPath');
+if (pathEl) {
+  pathEl.textContent = window.location.pathname;
+}
