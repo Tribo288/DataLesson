@@ -28,7 +28,9 @@ DataLesson/
 ├── docs/
 ├── library/
 │   ├── css/
+│   │   └── colors.css
 │   ├── pages/
+│   │   └── practice.js
 │   └── scripts/
 ├── login/
 │   └── index.html
@@ -41,6 +43,8 @@ DataLesson/
 - [library/pages/home.js](./library/pages/home.js): đọc phiên và hiển thị tài khoản trên trang chính.
 - [library/scripts/dashboard.js](./library/scripts/dashboard.js): kiểm tra phiên, hiển thị hồ sơ và đăng xuất.
 - [library/pages/lesson.js](./library/pages/lesson.js): bản đồ bài giảng React hiển thị trong dashboard, có điều khiển phóng to/thu nhỏ.
+- [library/pages/practice.js](./library/pages/practice.js): công cụ vẽ mô hình ER chạy trong phiên trình duyệt; sơ đồ có thể tải về dạng PNG và không được lưu lên máy chủ.
+- [library/css/colors.css](./library/css/colors.css): bảng màu dùng chung cho giao diện sáng và tối.
 - [library/scripts/darkmode.js](./library/scripts/darkmode.js): nút giao diện sáng/tối; lưu lựa chọn riêng trong `localStorage`.
 - `assets/`: hình ảnh, biểu tượng, stylesheet và tài nguyên giao diện.
 - `demos/`: trang demo bản đồ và stylesheet độc lập của demo.
