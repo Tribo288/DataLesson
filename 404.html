@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi" class="scroll-smooth">
+<html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -36,13 +36,13 @@
     };
   </script>
 
-  <!-- CSS riêng của trang 404 (dùng dấu / ở đầu) -->
+  <!-- CSS riêng của trang 404 -->
   <link rel="stylesheet" href="/assets/404.css" />
 </head>
-<body class="bg-dots font-body text-cocoa dark:text-amber-50 min-h-screen flex flex-col transition-colors duration-300 selection:bg-orange-200 selection:text-cocoa">
+<body class="bg-dots font-body text-cocoa dark:text-amber-50 h-screen overflow-hidden flex flex-col transition-colors duration-300 selection:bg-orange-200 selection:text-cocoa">
 
   <!-- Header -->
-  <header class="w-full max-w-5xl mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between">
+  <header class="shrink-0 w-full max-w-5xl mx-auto px-4 sm:px-6 pt-3 sm:pt-4 flex items-center justify-between">
     <a
       href="/"
       class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/85 dark:bg-slate-800/85 border-2 border-cocoa/15 dark:border-slate-600 shadow-sm font-display font-bold text-lg hover:scale-105 transition"
@@ -63,14 +63,14 @@
   </header>
 
   <!-- Nội dung chính -->
-  <main class="flex-1 flex flex-col items-center justify-center px-4 py-6 sm:py-10 text-center">
-    <div class="w-full max-w-2xl flex flex-col items-center">
+  <main class="flex-1 min-h-0 flex flex-col items-center justify-center px-4 py-2 text-center overflow-hidden">
+    <div class="w-full max-w-2xl max-h-full flex flex-col items-center justify-center min-h-0">
 
       <!-- Bong bóng thoại -->
-      <div class="h-14 flex items-end justify-center mb-1">
+      <div class="shrink-0 h-12 sm:h-14 flex items-end justify-center mb-1">
         <div
           id="catSpeech"
-          class="bubble-tail relative opacity-0 translate-y-2 pointer-events-none transition-all duration-300 px-5 py-2 rounded-2xl bg-white dark:bg-slate-800 border-[3px] border-cocoa dark:border-slate-500 shadow-lg font-display font-bold text-base sm:text-lg"
+          class="bubble-tail relative opacity-0 translate-y-2 pointer-events-none transition-all duration-300 px-5 py-1.5 rounded-2xl bg-white dark:bg-slate-800 border-[3px] border-cocoa dark:border-slate-500 shadow-lg font-display font-bold text-sm sm:text-base"
         >
           Meo~ Trang này trốn mất tiêu rồi!
         </div>
@@ -82,92 +82,52 @@
         type="button"
         onclick="pokeCat()"
         aria-label="Bấm vào chú mèo 404 để xem lời thoại"
-        class="animate-float w-full max-w-[460px] focus:outline-none cursor-pointer select-none"
+        class="animate-float shrink min-h-0 flex items-center justify-center w-full max-w-[420px] focus:outline-none cursor-pointer select-none"
       >
         <img
           id="catImage"
           src="/assets/images/meo-404.png"
           alt="404 Page Not Found"
-          class="mx-auto w-full max-h-[360px] object-contain drop-shadow-[0_14px_20px_rgba(74,40,25,0.22)] hover:scale-[1.03] transition-transform duration-300"
+          class="mx-auto max-h-[min(42vh,340px)] w-auto max-w-full object-contain drop-shadow-[0_14px_20px_rgba(74,40,25,0.22)] hover:scale-[1.03] transition-transform duration-300"
         />
 
-        <!-- Hiện tạm nếu chưa chép ảnh vào /assets/meo-404.png -->
+        <!-- Hiện tạm nếu chưa chép ảnh vào /assets/images/meo-404.png -->
         <div
           id="imgFallback"
-          class="hidden mx-auto max-w-sm py-8 px-6 rounded-3xl bg-white/90 dark:bg-slate-800/90 border-[3px] border-dashed border-cocoa/40 dark:border-slate-500 shadow-md"
+          class="hidden mx-auto max-w-sm py-6 px-6 rounded-3xl bg-white/90 dark:bg-slate-800/90 border-[3px] border-dashed border-cocoa/40 dark:border-slate-500 shadow-md"
         >
-          <div class="font-display font-extrabold text-7xl text-orange-500 leading-none">404</div>
+          <div class="font-display font-extrabold text-6xl sm:text-7xl text-orange-500 leading-none">404</div>
           <p class="mt-3 text-sm font-bold text-cocoa/70 dark:text-slate-300">
-            Chưa tìm thấy ảnh tại <code class="px-1.5 py-0.5 rounded bg-orange-100 dark:bg-slate-700">/assets/meo-404.png</code>
+            Chưa tìm thấy ảnh tại <code class="px-1.5 py-0.5 rounded bg-orange-100 dark:bg-slate-700">/assets/images/meo-404.png</code>
           </p>
         </div>
       </button>
 
       <!-- Tiêu đề & mô tả -->
-      <div class="mt-3 space-y-2 max-w-xl">
-        <h1 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight">
+      <div class="shrink-0 mt-2 space-y-1.5 max-w-xl">
+        <h1 class="font-display font-extrabold text-2xl sm:text-3xl leading-tight">
           Ối! Lạc đường rồi bạn ơi~
         </h1>
-        <p class="text-base sm:text-lg font-semibold text-cocoa/75 dark:text-slate-300">
+        <p class="text-sm sm:text-base font-semibold text-cocoa/75 dark:text-slate-300">
           Chú mèo đã lùng sục khắp máy chủ nhưng không tìm thấy trang bạn cần.
           Có thể liên kết đã đổi tên hoặc trốn đi ngủ trưa rồi.
         </p>
         <p class="text-xs sm:text-sm font-bold text-cocoa/60 dark:text-slate-400">
           Đường dẫn không tồn tại:
-        <code
-         id="currentPath"
-         class="px-2 py-0.5 rounded-lg bg-orange-100/80 dark:bg-slate-800 text-cocoa dark:text-amber-200 break-all"
-        >/404</code>
+          <code
+            id="currentPath"
+            class="px-2 py-0.5 rounded-lg bg-orange-100/80 dark:bg-slate-800 text-cocoa dark:text-amber-200 break-all"
+          >/404</code>
         </p>
       </div>
 
-      <!-- Thanh tìm kiếm demo -->
-      <form
-        onsubmit="handleSearch(event)"
-        class="mt-6 w-full max-w-md flex items-center gap-2 p-1.5 rounded-full bg-white/95 dark:bg-slate-800/95 border-[3px] border-cocoa dark:border-slate-500 shadow-[0_5px_0_rgba(74,40,25,0.16)] dark:shadow-[0_5px_0_rgba(0,0,0,0.35)]"
-      >
-        <span class="pl-3.5 text-lg select-none">🔍</span>
-        <input
-          id="searchInput"
-          type="text"
-          placeholder="Tìm kiếm bài học hoặc trang khác..."
-          class="flex-1 bg-transparent py-2 px-1 text-sm sm:text-base font-bold placeholder:text-cocoa/45 dark:placeholder:text-slate-400 focus:outline-none"
-        />
-        <button
-          type="submit"
-          class="btn-3d px-5 py-2 rounded-full bg-orange-400 hover:bg-orange-500 text-white font-display font-bold text-base shadow-[0_3px_0_#c25914]"
-        >
-          Tìm
-        </button>
-      </form>
-
-      <!-- Các nút điều hướng -->
-      <div class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
-        <a
-          href="/"
-          class="btn-3d inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-sage hover:bg-emerald-600 text-white font-display font-extrabold text-lg border-[3px] border-cocoa dark:border-emerald-950 shadow-[0_5px_0_#245f3e]"
-        >
-          <span>🏠</span>
-          <span>Về Trang Chủ</span>
-        </a>
-
-        <button
-          type="button"
-          onclick="goBack()"
-          class="btn-3d inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-white dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700 font-display font-extrabold text-lg border-[3px] border-cocoa dark:border-slate-500 shadow-[0_5px_0_#4a2819] dark:shadow-[0_5px_0_#334155]"
-        >
-          <span>↩️</span>
-          <span>Quay Lại</span>
-        </button>
-      </div>
-
-      <p class="mt-6 text-xs sm:text-sm font-bold text-cocoa/55 dark:text-slate-400">
+      <p class="shrink-0 mt-3 text-xs sm:text-sm font-bold text-cocoa/55 dark:text-slate-400">
         Mẹo nhỏ: Thử bấm trực tiếp vào chú mèo đội nón lá xem nó nói gì nhé!
       </p>
     </div>
   </main>
 
-  <footer class="pb-5 text-center text-xs font-bold text-cocoa/50 dark:text-slate-500">
+  <footer class="shrink-0 pb-3 pt-1 text-center text-xs font-bold text-cocoa/50 dark:text-slate-500">
     Mã lỗi HTTP 404 • DataLesson
   </footer>
 
@@ -181,7 +141,7 @@
     <span id="toastText">Thông báo</span>
   </div>
 
-  <!-- JS riêng của trang 404 (dùng dấu / ở đầu) -->
+  <!-- JS riêng của trang 404 -->
   <script src="/assets/404.js"></script>
 </body>
 </html>

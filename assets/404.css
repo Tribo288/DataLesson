@@ -1,3 +1,11 @@
+html,
+body {
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  overflow: hidden;
+}
+
 .bg-dots {
   background-color: #fff6ea;
   background-image:
@@ -12,14 +20,6 @@
   background-image:
     radial-gradient(rgba(130, 165, 255, 0.14) 1.5px, transparent 1.5px),
     radial-gradient(rgba(255, 204, 153, 0.1) 1.5px, transparent 1.5px);
-}
-
-.btn-3d {
-  transition: transform 0.14s ease, background-color 0.2s ease;
-}
-
-.btn-3d:active {
-  transform: translateY(4px);
 }
 
 .bubble-tail::after {
@@ -58,13 +58,10 @@
 .animate-pop {
   animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float,
   .animate-pop {
     animation: none;
-  }
-
-  .btn-3d {
-    transition: none;
   }
 }
