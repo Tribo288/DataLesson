@@ -100,3 +100,23 @@ function toggleTheme() {
 try {
   if (localStorage.getItem('theme-404') === 'dark') applyTheme(true);
 } catch (_) {}
+// Bấm Escape để xóa ô tìm kiếm và ẩn bóng thoại / toast
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  const searchInput = document.getElementById('searchInput');
+  const speech = document.getElementById('catSpeech');
+  const toast = document.getElementById('toast');
+
+  if (searchInput) {
+    searchInput.value = '';
+    searchInput.blur();
+  }
+  if (speech) {
+    clearTimeout(speechTimer);
+    speech.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+  }
+  if (toast) {
+    clearTimeout(toastTimer);
+    toast.classList.add('opacity-0', 'translate-y-12', 'pointer-events-none');
+  }
+});
