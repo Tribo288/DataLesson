@@ -10,10 +10,16 @@ from .chunker import chunk_text
 
 app = FastAPI(title="DataLesson RAG Backend")
 
-allowed_origins = list(dict.fromkeys([FRONTEND_URL, "http://localhost:3000"]))
+frontend_origins = [
+    origin.strip().rstrip("/")
+    for origin in FRONTEND_URL.split(",")
+    if origin.strip()
+]
+allowed_origins = list(dict.fromkeys([*frontend_origins, "http://localhost:3000"]))
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
+    allow_origin_regex=r"https://datalesson.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
