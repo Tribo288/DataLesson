@@ -21,7 +21,11 @@ DataLesson/
 ├── apps-script/
 │   └── Code.gs
 ├── dashboard/
-│   └── index.html
+│   ├── index.html
+│   └── teacher/
+│       ├── index.html
+│       ├── dashboard.css
+│       └── dashboard.js
 ├── demos/
 │   ├── map-demo.html
 │   └── map-demo.css
@@ -42,6 +46,10 @@ DataLesson/
 - [library/pages/auth.js](./library/pages/auth.js): giao diện form; gọi các hàm trong `DataLessonAuth`.
 - [library/pages/home.js](./library/pages/home.js): đọc phiên và hiển thị tài khoản trên trang chính.
 - [library/scripts/dashboard.js](./library/scripts/dashboard.js): kiểm tra phiên, hiển thị hồ sơ và đăng xuất.
+- [dashboard/index.html](./dashboard/index.html): lối vào dashboard hiện chuyển tới dashboard giảng viên.
+- [dashboard/teacher/index.html](./dashboard/teacher/index.html): trang dashboard giảng viên CSDL mang thương hiệu DataLesson, dùng favicon làm biểu tượng và React qua CDN.
+- [dashboard/teacher/dashboard.js](./dashboard/teacher/dashboard.js): component, biểu đồ, bộ lọc bài nộp, nhắc sinh viên và hộp thoại thao tác.
+- [dashboard/teacher/dashboard.css](./dashboard/teacher/dashboard.css): giao diện Orange Cat Academic responsive, đồng bộ màu thương hiệu và hỗ trợ sáng/tối.
 - [library/pages/lesson.js](./library/pages/lesson.js): bản đồ bài giảng React hiển thị trong dashboard, có điều khiển phóng to/thu nhỏ.
 - [library/pages/practice.js](./library/pages/practice.js): công cụ vẽ mô hình ER chạy trong phiên trình duyệt; sơ đồ có thể tải về dạng PNG và không được lưu lên máy chủ.
 - [library/css/colors.css](./library/css/colors.css): bảng màu dùng chung cho giao diện sáng và tối.
@@ -89,6 +97,7 @@ Phục vụ thư mục bằng Live Server hoặc một web server tĩnh. Các tr
 ## 5. Các phần giao diện khác
 
 - Trang chính hiển thị tên tài khoản và liên kết tới dashboard khi có phiên.
-- Dashboard đọc hồ sơ từ API; đăng xuất thu hồi phiên rồi quay về trang chính.
-- Dashboard tải bản đồ bài giảng từ `library/pages/lesson.js`.
+- Mỗi dashboard theo vai trò được tổ chức trong thư mục riêng, ví dụ `dashboard/teacher/`; khi thêm dashboard sinh viên, tạo sibling `dashboard/student/`.
+- Dashboard dùng mock data tiếng Việt; bộ lọc, tìm kiếm, điều hướng, nhắc nhở và hộp thoại chấm bài hoạt động trên client.
+- Dashboard dùng Chart.js và Lucide từ CDN, không cần cài đặt build tool; mở `dashboard/index.html` bằng Live Server để vào dashboard giảng viên.
 - Nút mặt trăng/mặt trời trong navbar dùng chung lựa chọn giao diện sáng/tối giữa các trang trên cùng nguồn gốc.
