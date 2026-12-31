@@ -52,9 +52,11 @@ DataLesson/
 - [dashboard/teacher/index.html](./dashboard/teacher/index.html): trang dashboard giảng viên CSDL mang thương hiệu DataLesson, dùng favicon làm biểu tượng và React qua CDN.
 - [dashboard/teacher/dashboard.js](./dashboard/teacher/dashboard.js): component, điều hướng các mục giảng viên, bộ lọc bài nộp, nhắc sinh viên và hộp thoại thao tác.
 - [dashboard/teacher/ai-management.js](./dashboard/teacher/ai-management.js): mục Quản lý AI bên trong dashboard giảng viên, gồm thống kê sử dụng, nhu cầu hỗ trợ và bài tập liên quan.
+- [dashboard/teacher/documents-manager.js](./dashboard/teacher/documents-manager.js): giao diện quản lý tài liệu RAG (tải lên, xem trạng thái, xóa) chạy trực tiếp trong dashboard giảng viên, gọi backend qua meta `datalesson-rag-api-url`.
 - [dashboard/teacher/teacher-sections.js](./dashboard/teacher/teacher-sections.js): dữ liệu mô phỏng và màn hình lớp học, bài tập, chấm bài, phân tích lỗi sai, tài liệu và cài đặt.
-- Nút quản lý tài liệu RAG dùng URL trong thẻ meta `datalesson-documents-url` của `dashboard/teacher/index.html`; đổi URL này khi triển khai ứng dụng RAG lên môi trường khác.
+- Quản lý tài liệu RAG nằm trực tiếp trong dashboard giảng viên, không cần deploy ứng dụng giao diện riêng; chỉ cần backend RAG hoạt động và cập nhật URL trong meta `datalesson-rag-api-url` khi đổi backend.
 - [dashboard/teacher/dashboard.css](./dashboard/teacher/dashboard.css): giao diện Orange Cat Academic responsive, đồng bộ màu thương hiệu và hỗ trợ sáng/tối.
+- [dashboard/teacher/documents.css](./dashboard/teacher/documents.css): giao diện responsive cho kho tài liệu RAG trong dashboard giảng viên.
 - [library/pages/lesson.js](./library/pages/lesson.js): bản đồ bài giảng React hiển thị trong dashboard, có điều khiển phóng to/thu nhỏ.
 - [library/pages/practice.js](./library/pages/practice.js): công cụ vẽ mô hình ER chạy trong phiên trình duyệt; sơ đồ có thể tải về dạng PNG và không được lưu lên máy chủ.
 - [library/css/colors.css](./library/css/colors.css): bảng màu dùng chung cho giao diện sáng và tối.

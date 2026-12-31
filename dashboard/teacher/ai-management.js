@@ -38,16 +38,9 @@
     ["Lab 04 · Chuẩn hóa dữ liệu", "3NF và phụ thuộc hàm", "41%", "511 lượt hỏi", "52/128 sinh viên"],
   ];
 
-  window.TeacherAIManagement = function TeacherAIManagement() {
+  window.TeacherAIManagement = function TeacherAIManagement({ onManageDocuments }) {
     const [period, setPeriod] = React.useState("month");
     const data = periods[period];
-    const documentsMeta = document.querySelector(
-      'meta[name="datalesson-documents-url"]',
-    );
-    const documentsUrl =
-      documentsMeta && documentsMeta.content
-        ? documentsMeta.content
-        : "/documents";
 
     return h(
       "section",
@@ -67,12 +60,11 @@
           ),
         ),
         h(
-          "a",
+          "button",
           {
+            type: "button",
             className: "ai-documents-link",
-            href: documentsUrl,
-            target: "_blank",
-            rel: "noreferrer",
+            onClick: onManageDocuments,
           },
           h(
             "svg",

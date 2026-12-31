@@ -5,11 +5,13 @@ const NAV_ITEMS = [
   { id: "grading", label: "Chấm bài & Auto-Grader", icon: "list-checks", badge: "14" },
   { id: "insights", label: "Phân tích lỗi sai", icon: "chart-no-axes-combined" },
   { id: "ai", label: "Quản lý AI", icon: "bot" },
+  { id: "documents", label: "Kho tài liệu RAG", icon: "database" },
   { id: "resources", label: "Tài liệu giảng dạy", icon: "library" },
   { id: "settings", label: "Cài đặt", icon: "settings-2" },
 ];
 const ThemeToggle = window.DataLessonThemeToggle;
 const AIManagement = window.TeacherAIManagement;
+const TeacherDocuments = window.TeacherDocumentsManager;
 const TeacherSections = window.TeacherDashboardSections;
 
 const INITIAL_SUBMISSIONS = [
@@ -34,6 +36,7 @@ const SECTION_COPY = {
   grading: ["Chấm bài & Auto-Grader", "14 bài nộp đang chờ được xem lại và phản hồi."],
   insights: ["Phân tích lỗi sai", "Khám phá những khái niệm CSDL mà sinh viên cần được hỗ trợ thêm."],
   ai: ["Quản lý AI", "Theo dõi cách sinh viên sử dụng AI và điều chỉnh kho giáo trình cho lớp học."],
+  documents: ["Kho tài liệu RAG", "Tải lên và quản lý tài liệu dùng làm căn cứ cho trợ lý AI."],
   resources: ["Tài liệu giảng dạy", "Tổng hợp slide, schema mẫu và tài liệu thực hành SQL."],
   settings: ["Cài đặt", "Tùy chỉnh thông tin giảng viên và không gian lớp học."],
 };
@@ -434,11 +437,14 @@ function DashboardApp() {
           {activeSection === "overview" ? (
             <DashboardContent onCreateLab={() => setModal({ type: "create" })} query={query} filter={filter} onFilterChange={setFilter} submissions={submissions.filter((item) => item.status !== "graded")} onGrade={handleGrade} reminded={reminded} onRemind={remindStudent} />
           ) : activeSection === "ai" && AIManagement ? (
-            <AIManagement />
+            <AIManagement onManageDocuments={() => setActiveSection("documents")} />
+          ) : activeSection === "documents" && TeacherDocuments ? (
+            <TeacherDocuments />
           ) : TeacherSections[activeSection] ? (
             React.createElement(TeacherSections[activeSection], {
               onCreateLab: () => setModal({ type: "create" }),
               onGrade: handleGrade,
+              onManageDocuments: () => setActiveSection("documents"),
               submissions,
             })
           ) : (

@@ -492,10 +492,7 @@
     );
   }
 
-  function ResourcesSection() {
-    const documentsMeta = document.querySelector('meta[name="datalesson-documents-url"]');
-    const documentsUrl = documentsMeta && documentsMeta.content ? documentsMeta.content : "/documents";
-
+  function ResourcesSection(props) {
     return h(
       "div",
       { className: "teacher-section-page" },
@@ -503,8 +500,8 @@
         title: "Tài liệu giảng dạy",
         description: "Tập hợp slide, schema mẫu và tài liệu mà thầy/cô dùng trong học kỳ.",
         action: h(
-          "a",
-          { className: "create-button teacher-link-button", href: documentsUrl, target: "_blank", rel: "noreferrer" },
+          "button",
+          { className: "create-button teacher-link-button", type: "button", onClick: props.onManageDocuments },
           h("i", { "data-lucide": "brain-circuit", "data-size": 16, "aria-hidden": "true" }),
           h("span", null, "Quản lý tài liệu RAG"),
         ),
