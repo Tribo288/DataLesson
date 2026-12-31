@@ -165,6 +165,17 @@
       void refreshDocuments();
     }, [refreshDocuments]);
 
+    const hasProcessingDocuments = documents.some(
+      (item) => item.status === "processing" || item.status === "pending",
+    );
+    React.useEffect(() => {
+      if (!hasProcessingDocuments) return undefined;
+      const timeout = window.setTimeout(() => {
+        void refreshDocuments();
+      }, 4000);
+      return () => window.clearTimeout(timeout);
+    }, [documents, hasProcessingDocuments, refreshDocuments]);
+
     function chooseFile(nextFile) {
       if (!nextFile) return;
       const extension = nextFile.name.split(".").pop()?.toLowerCase() || "";
@@ -188,16 +199,23 @@
       try {
         const formData = new FormData();
         formData.append("file", file);
-        await request("/api/upload", {
+        const result = await request("/api/upload", {
           method: "POST",
           body: formData,
         });
+        if (
+          !result ||
+          typeof result.document_id !== "string" ||
+          result.status !== "processing"
+        ) {
+          throw new Error("RAG backend trả về trạng thái tải lên không hợp lệ.");
+        }
         setFile(null);
         const refreshed = await refreshDocuments();
         setSuccessMessage(
           refreshed
-            ? "Tải lên và xử lý tài liệu thành công."
-            : "Tải lên thành công nhưng chưa làm mới được danh sách.",
+            ? "Đã nhận file; đang phân tích và tạo embedding. Trạng thái sẽ tự cập nhật."
+            : "Đã nhận file nhưng chưa làm mới được danh sách. Hãy thử làm mới.",
         );
       } catch (uploadError) {
         setError(

@@ -5,7 +5,6 @@ const NAV_ITEMS = [
   { id: "grading", label: "Chấm bài & Auto-Grader", icon: "list-checks", badge: "14" },
   { id: "insights", label: "Phân tích lỗi sai", icon: "chart-no-axes-combined" },
   { id: "ai", label: "Quản lý AI", icon: "bot" },
-  { id: "documents", label: "Kho tài liệu RAG", icon: "database" },
   { id: "resources", label: "Tài liệu giảng dạy", icon: "library" },
   { id: "settings", label: "Cài đặt", icon: "settings-2" },
 ];

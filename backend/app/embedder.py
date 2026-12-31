@@ -9,6 +9,7 @@ EMBEDDING_MODEL = "gemini-embedding-001"
 ANSWER_MODEL = "gemini-3.5-flash"
 EMBEDDING_DIMENSIONS = 768
 EMBEDDING_BATCH_SIZE = 100
+DATABASE_INSERT_BATCH_SIZE = 50
 
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
 
@@ -64,8 +65,8 @@ def save_chunks_to_db(
     filename: str,
     chunks: list[str],
 ) -> int:
-    """Embed chunks in batches and insert them into document_chunks."""
-    rows: list[dict[str, object]] = []
+    """Embed and persist chunks using bounded API request batches."""
+    inserted_count = 0
 
     for start in range(0, len(chunks), EMBEDDING_BATCH_SIZE):
         batch = chunks[start : start + EMBEDDING_BATCH_SIZE]
@@ -73,7 +74,7 @@ def save_chunks_to_db(
             batch,
             "RETRIEVAL_DOCUMENT",
         )
-        rows.extend(
+        rows = [
             {
                 "document_id": document_id,
                 "content": chunk,
@@ -81,13 +82,16 @@ def save_chunks_to_db(
                 "embedding": embedding,
             }
             for chunk, embedding in zip(batch, embeddings)
-        )
+        ]
 
-    if not rows:
-        return 0
+        for insert_start in range(0, len(rows), DATABASE_INSERT_BATCH_SIZE):
+            insert_batch = rows[
+                insert_start : insert_start + DATABASE_INSERT_BATCH_SIZE
+            ]
+            supabase_client.table("document_chunks").insert(insert_batch).execute()
+            inserted_count += len(insert_batch)
 
-    response = supabase_client.table("document_chunks").insert(rows).execute()
-    return len(response.data or [])
+    return inserted_count
 
 
 def search_similar_chunks(

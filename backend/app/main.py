@@ -1,4 +1,6 @@
-from fastapi import FastAPI, File, HTTPException, UploadFile
+import logging
+
+from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
 from .config import FRONTEND_URL, supabase_client
@@ -9,6 +11,7 @@ from .chunker import chunk_text
 
 
 app = FastAPI(title="DataLesson RAG Backend")
+logger = logging.getLogger(__name__)
 
 frontend_origins = [
     origin.strip().rstrip("/")
@@ -27,9 +30,61 @@ app.add_middleware(
 
 
 def _mark_document_failed(document_id: str) -> None:
-    supabase_client.table("documents").update(
-        {"status": "failed"}
-    ).eq("id", document_id).execute()
+    cleanup_error: Exception | None = None
+    try:
+        supabase_client.table("document_chunks").delete().eq(
+            "document_id",
+            document_id,
+        ).execute()
+    except Exception as error:
+        cleanup_error = error
+
+    try:
+        supabase_client.table("documents").update(
+            {"status": "failed"}
+        ).eq("id", document_id).execute()
+    except Exception as status_error:
+        if cleanup_error:
+            raise RuntimeError(
+                f"Không xóa được chunk: {cleanup_error}; "
+                f"không cập nhật được trạng thái failed: {status_error}"
+            ) from status_error
+        raise
+
+    if cleanup_error:
+        raise RuntimeError(
+            f"Không xóa được chunk của tài liệu lỗi: {cleanup_error}"
+        ) from cleanup_error
+
+
+def _process_uploaded_document(
+    document_id: str,
+    filename: str,
+    file_bytes: bytes,
+) -> None:
+    try:
+        text = parse_file(file_bytes, filename)
+        chunks = chunk_text(text)
+        chunk_count = save_chunks_to_db(document_id, filename, chunks)
+        supabase_client.table("documents").update(
+            {
+                "chunk_count": chunk_count,
+                "status": "ready",
+            }
+        ).eq("id", document_id).execute()
+    except Exception:
+        logger.exception(
+            "Xử lý tài liệu thất bại (id=%s, file=%s).",
+            document_id,
+            filename,
+        )
+        try:
+            _mark_document_failed(document_id)
+        except Exception:
+            logger.exception(
+                "Không thể dọn dữ liệu của tài liệu lỗi (id=%s).",
+                document_id,
+            )
 
 
 @app.get("/health")
@@ -37,8 +92,11 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-@app.post("/api/upload")
-async def upload(file: UploadFile = File(...)) -> dict[str, str]:
+@app.post("/api/upload", status_code=202)
+async def upload(
+    background_tasks: BackgroundTasks,
+    file: UploadFile = File(...),
+) -> dict[str, str]:
     filename = file.filename or ""
     extension = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
 
@@ -67,18 +125,13 @@ async def upload(file: UploadFile = File(...)) -> dict[str, str]:
 
         document_id = str(inserted[0]["id"])
         file_bytes = await file.read()
-        text = parse_file(file_bytes, filename)
-        chunks = chunk_text(text)
-        chunk_count = save_chunks_to_db(document_id, filename, chunks)
-
-        supabase_client.table("documents").update(
-            {
-                "chunk_count": chunk_count,
-                "status": "ready",
-            }
-        ).eq("id", document_id).execute()
-
-        return {"document_id": document_id, "status": "ready"}
+        background_tasks.add_task(
+            _process_uploaded_document,
+            document_id,
+            filename,
+            file_bytes,
+        )
+        return {"document_id": document_id, "status": "processing"}
 
     except Exception as error:
         if document_id:
@@ -87,10 +140,7 @@ async def upload(file: UploadFile = File(...)) -> dict[str, str]:
             except Exception as status_error:
                 raise HTTPException(
                     status_code=500,
-                    detail=(
-                        f"{error}; không cập nhật được trạng thái failed: "
-                        f"{status_error}"
-                    ),
+                    detail=f"{error}; không thể dọn dữ liệu tài liệu lỗi: {status_error}",
                 ) from error
 
         raise HTTPException(status_code=500, detail=str(error)) from error
