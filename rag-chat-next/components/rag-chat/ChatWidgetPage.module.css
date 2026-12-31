@@ -1,8 +1,0 @@
-:global(html[data-datalesson-chat-widget="true"]),
-:global(body[data-datalesson-chat-widget="true"]) {
-  background: transparent !important;
-}
-
-.page {
-  display: contents;
-}

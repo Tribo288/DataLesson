@@ -48,8 +48,7 @@ DataLesson/
 - [library/scripts/dashboard.js](./library/scripts/dashboard.js): dashboard sinh viên; kiểm tra phiên, hiển thị tổng quan, điểm số, điểm danh, bài tập, chat và hồ sơ.
 - [dashboard/index.html](./dashboard/index.html): lối vào dashboard, điều hướng sinh viên/giảng viên theo vai trò tài khoản.
 - [dashboard/student/index.html](./dashboard/student/index.html): dashboard sinh viên, tái sử dụng bài giảng/thực hành từ `library/` và hiển thị chat nổi ở góc phải dưới.
-- Chat sinh viên dùng widget riêng tại route `/chat-widget` của ứng dụng Next.js; URL lấy từ meta `datalesson-chat-url` và cần đổi khi triển khai.
-- [dashboard/student/dashboard.css](./dashboard/student/dashboard.css): style bổ sung cho thẻ, thanh tiến độ và khung chat của dashboard sinh viên.
+- Chat sinh viên dùng web component JavaScript tại [library/scripts/chat-widget.js](./library/scripts/chat-widget.js), nhúng trực tiếp vào dashboard sinh viên và trang tài liệu; không cần route hay iframe riêng. Khai báo URL RAG backend trong meta `datalesson-rag-api-url` của trang sinh viên.
 - [dashboard/teacher/index.html](./dashboard/teacher/index.html): trang dashboard giảng viên CSDL mang thương hiệu DataLesson, dùng favicon làm biểu tượng và React qua CDN.
 - [dashboard/teacher/dashboard.js](./dashboard/teacher/dashboard.js): component, điều hướng các mục giảng viên, bộ lọc bài nộp, nhắc sinh viên và hộp thoại thao tác.
 - [dashboard/teacher/ai-management.js](./dashboard/teacher/ai-management.js): mục Quản lý AI bên trong dashboard giảng viên, gồm thống kê sử dụng, nhu cầu hỗ trợ và bài tập liên quan.
@@ -104,6 +103,6 @@ Phục vụ thư mục bằng Live Server hoặc một web server tĩnh. Các tr
 
 - Trang chính hiển thị tên tài khoản và liên kết tới dashboard khi có phiên.
 - Dashboard theo vai trò được tổ chức trong `dashboard/student/` và `dashboard/teacher/`; lối vào `dashboard/index.html` chọn dashboard dựa trên role.
-- Dashboard sinh viên dùng dữ liệu mô phỏng cho tiến độ, điểm danh và bài tập; điểm hồ sơ vẫn lấy từ tài khoản. Bản đồ bài giảng và công cụ vẽ ER được nạp từ `library/pages/`; chat nổi ở góc dùng lại widget của ứng dụng RAG riêng.
+- Dashboard sinh viên dùng dữ liệu mô phỏng cho tiến độ, điểm danh và bài tập; điểm hồ sơ vẫn lấy từ tài khoản. Bản đồ bài giảng và công cụ vẽ ER được nạp từ `library/pages/`; chat nổi được nhúng trực tiếp từ `library/scripts/chat-widget.js`.
 - Dashboard dùng React, Babel và Tailwind từ CDN, không cần cài đặt build tool; mở `dashboard/index.html` bằng Live Server để được điều hướng theo role.
 - Nút mặt trăng/mặt trời trong navbar dùng chung lựa chọn giao diện sáng/tối giữa các trang trên cùng nguồn gốc.

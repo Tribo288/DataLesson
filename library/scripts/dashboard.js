@@ -107,53 +107,11 @@ function DashboardIcon({ name }) {
   );
 }
 
-function getStudentChatUrl() {
-  const value = document
-    .querySelector('meta[name="datalesson-chat-url"]')
+function getStudentRagApiUrl() {
+  return document
+    .querySelector('meta[name="datalesson-rag-api-url"]')
     ?.getAttribute("content")
-    ?.trim();
-  if (!value) return "";
-
-  try {
-    const url = new URL(value, window.location.href);
-    return ["http:", "https:"].includes(url.protocol) ? url.href : "";
-  } catch (_error) {
-    return "";
-  }
-}
-
-function StudentChatWidget({ url }) {
-  const [isOpen, setIsOpen] = React.useState(false);
-  const frameRef = React.useRef(null);
-
-  React.useEffect(() => {
-    const chatOrigin = new URL(url).origin;
-    const handleMessage = (event) => {
-      if (
-        event.origin !== chatOrigin ||
-        event.source !== frameRef.current?.contentWindow ||
-        event.data?.type !== "datalesson-chat-widget" ||
-        typeof event.data.open !== "boolean"
-      ) {
-        return;
-      }
-      setIsOpen(event.data.open);
-    };
-
-    window.addEventListener("message", handleMessage);
-    return () => window.removeEventListener("message", handleMessage);
-  }, [url]);
-
-  return (
-    <iframe
-      ref={frameRef}
-      className="student-chat-launcher"
-      data-open={isOpen ? "true" : "false"}
-      src={url}
-      title="Mèo giáo sư - Chat AI"
-      referrerPolicy="strict-origin-when-cross-origin"
-    />
-  );
+    ?.trim() || "";
 }
 
 function StudentMetricCard({ label, value, detail, accent }) {
@@ -466,7 +424,7 @@ function DashboardApp() {
   const [activeSection, setActiveSection] = React.useState(
     validSections.includes(requestedSection) ? requestedSection : "overview"
   );
-  const chatUrl = getStudentChatUrl();
+  const ragApiUrl = getStudentRagApiUrl();
 
   React.useEffect(() => {
     const auth = window.DataLessonAuth;
@@ -751,15 +709,7 @@ function DashboardApp() {
           </aside>
         </div>
       </main>
-      {profile && !error && !chatUrl && (
-        <p
-          role="alert"
-          className="mx-auto mb-6 max-w-4xl rounded-xl border border-red-200 bg-white p-4 text-sm text-red-600"
-        >
-          Chưa cấu hình URL hợp lệ cho Chat AI. Hãy kiểm tra thẻ meta datalesson-chat-url.
-        </p>
-      )}
-      {profile && !error && chatUrl && <StudentChatWidget url={chatUrl} />}
+      {profile && !error && <datalesson-chat api-url={ragApiUrl} />}
     </div>
   );
 }

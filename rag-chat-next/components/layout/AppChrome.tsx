@@ -1,19 +1,24 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { createElement, type ReactNode } from "react";
+import Script from "next/script";
 import AppHeader from "./AppHeader";
-import FloatingChat from "../rag-chat/FloatingChat";
 
 export default function AppChrome({ children }: { children: ReactNode }) {
-  const pathname = usePathname();
-  const isChatWidgetPage = pathname === "/chat-widget";
-
   return (
     <>
-      {!isChatWidgetPage && <AppHeader />}
+      <AppHeader />
       {children}
-      {!isChatWidgetPage && <FloatingChat />}
+      <Script
+        src={
+          process.env.NEXT_PUBLIC_CHAT_WIDGET_SCRIPT_URL ||
+          "https://tludatalesson.site/library/scripts/chat-widget.js"
+        }
+        strategy="afterInteractive"
+      />
+      {createElement("datalesson-chat", {
+        "api-url": process.env.NEXT_PUBLIC_RAG_API_URL ?? "",
+      })}
     </>
   );
 }
