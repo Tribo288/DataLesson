@@ -45,10 +45,16 @@ DataLesson/
 - [library/scripts/auth.js](./library/scripts/auth.js): gọi Apps Script API và cung cấp các hàm đăng ký, đăng nhập, đọc hồ sơ, đăng xuất cho giao diện.
 - [library/pages/auth.js](./library/pages/auth.js): giao diện form; gọi các hàm trong `DataLessonAuth`.
 - [library/pages/home.js](./library/pages/home.js): đọc phiên và hiển thị tài khoản trên trang chính.
-- [library/scripts/dashboard.js](./library/scripts/dashboard.js): kiểm tra phiên, hiển thị hồ sơ và đăng xuất.
-- [dashboard/index.html](./dashboard/index.html): lối vào dashboard hiện chuyển tới dashboard giảng viên.
+- [library/scripts/dashboard.js](./library/scripts/dashboard.js): dashboard sinh viên; kiểm tra phiên, hiển thị tổng quan, điểm số, điểm danh, bài tập, chat và hồ sơ.
+- [dashboard/index.html](./dashboard/index.html): lối vào dashboard, điều hướng sinh viên/giảng viên theo vai trò tài khoản.
+- [dashboard/student/index.html](./dashboard/student/index.html): dashboard sinh viên, tái sử dụng bài giảng/thực hành từ `library/` và hiển thị chat nổi ở góc phải dưới.
+- Chat sinh viên dùng widget riêng tại route `/chat-widget` của ứng dụng Next.js; URL lấy từ meta `datalesson-chat-url` và cần đổi khi triển khai.
+- [dashboard/student/dashboard.css](./dashboard/student/dashboard.css): style bổ sung cho thẻ, thanh tiến độ và khung chat của dashboard sinh viên.
 - [dashboard/teacher/index.html](./dashboard/teacher/index.html): trang dashboard giảng viên CSDL mang thương hiệu DataLesson, dùng favicon làm biểu tượng và React qua CDN.
-- [dashboard/teacher/dashboard.js](./dashboard/teacher/dashboard.js): component, biểu đồ, bộ lọc bài nộp, nhắc sinh viên và hộp thoại thao tác.
+- [dashboard/teacher/dashboard.js](./dashboard/teacher/dashboard.js): component, điều hướng các mục giảng viên, bộ lọc bài nộp, nhắc sinh viên và hộp thoại thao tác.
+- [dashboard/teacher/ai-management.js](./dashboard/teacher/ai-management.js): mục Quản lý AI bên trong dashboard giảng viên, gồm thống kê sử dụng, nhu cầu hỗ trợ và bài tập liên quan.
+- [dashboard/teacher/teacher-sections.js](./dashboard/teacher/teacher-sections.js): dữ liệu mô phỏng và màn hình lớp học, bài tập, chấm bài, phân tích lỗi sai, tài liệu và cài đặt.
+- Nút quản lý tài liệu RAG dùng URL trong thẻ meta `datalesson-documents-url` của `dashboard/teacher/index.html`; đổi URL này khi triển khai ứng dụng RAG lên môi trường khác.
 - [dashboard/teacher/dashboard.css](./dashboard/teacher/dashboard.css): giao diện Orange Cat Academic responsive, đồng bộ màu thương hiệu và hỗ trợ sáng/tối.
 - [library/pages/lesson.js](./library/pages/lesson.js): bản đồ bài giảng React hiển thị trong dashboard, có điều khiển phóng to/thu nhỏ.
 - [library/pages/practice.js](./library/pages/practice.js): công cụ vẽ mô hình ER chạy trong phiên trình duyệt; sơ đồ có thể tải về dạng PNG và không được lưu lên máy chủ.
@@ -97,7 +103,7 @@ Phục vụ thư mục bằng Live Server hoặc một web server tĩnh. Các tr
 ## 5. Các phần giao diện khác
 
 - Trang chính hiển thị tên tài khoản và liên kết tới dashboard khi có phiên.
-- Mỗi dashboard theo vai trò được tổ chức trong thư mục riêng, ví dụ `dashboard/teacher/`; khi thêm dashboard sinh viên, tạo sibling `dashboard/student/`.
-- Dashboard dùng mock data tiếng Việt; bộ lọc, tìm kiếm, điều hướng, nhắc nhở và hộp thoại chấm bài hoạt động trên client.
-- Dashboard dùng Chart.js và Lucide từ CDN, không cần cài đặt build tool; mở `dashboard/index.html` bằng Live Server để vào dashboard giảng viên.
+- Dashboard theo vai trò được tổ chức trong `dashboard/student/` và `dashboard/teacher/`; lối vào `dashboard/index.html` chọn dashboard dựa trên role.
+- Dashboard sinh viên dùng dữ liệu mô phỏng cho tiến độ, điểm danh và bài tập; điểm hồ sơ vẫn lấy từ tài khoản. Bản đồ bài giảng và công cụ vẽ ER được nạp từ `library/pages/`; chat nổi ở góc dùng lại widget của ứng dụng RAG riêng.
+- Dashboard dùng React, Babel và Tailwind từ CDN, không cần cài đặt build tool; mở `dashboard/index.html` bằng Live Server để được điều hướng theo role.
 - Nút mặt trăng/mặt trời trong navbar dùng chung lựa chọn giao diện sáng/tối giữa các trang trên cùng nguồn gốc.

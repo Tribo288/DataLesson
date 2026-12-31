@@ -14,7 +14,13 @@ interface Message {
   isError?: boolean;
 }
 
-export default function FloatingChat() {
+interface FloatingChatProps {
+  onOpenChange?: (isOpen: boolean) => void;
+}
+
+export default function FloatingChat({
+  onOpenChange,
+}: FloatingChatProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [question, setQuestion] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -101,7 +107,10 @@ export default function FloatingChat() {
           className={styles.toggle}
           aria-label="Mở Mèo giáo sư"
           aria-expanded={false}
-          onClick={() => setIsOpen(true)}
+          onClick={() => {
+            setIsOpen(true);
+            onOpenChange?.(true);
+          }}
         >
           <svg
             aria-hidden="true"
@@ -135,7 +144,10 @@ export default function FloatingChat() {
               type="button"
               className={styles.close}
               aria-label="Thu nhỏ khung chat"
-              onClick={() => setIsOpen(false)}
+              onClick={() => {
+                setIsOpen(false);
+                onOpenChange?.(false);
+              }}
             >
               −
             </button>

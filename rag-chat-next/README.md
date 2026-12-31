@@ -2,8 +2,9 @@
 
 This standalone Next.js app provides an instructor dashboard for reviewing
 aggregate AI usage during assignments and managing the documents used by the
-course assistant. The dashboard analytics are demonstration data until usage
-events are connected to a backend.
+course assistant. It also serves the reusable student chat module at `/chat`.
+The dashboard analytics are demonstration data until usage events are connected
+to a backend.
 
 ## Run locally
 
@@ -17,12 +18,13 @@ events are connected to a backend.
    npm run dev
    ```
 
-4. Open `http://localhost:3000` for AI management or
+4. Open `http://localhost:3000` for AI management,
    `http://localhost:3000/documents` to manage course documents.
 
 The floating chat, named **Mèo giáo sư**, uses the existing project mascot and
-is included from `app/layout.tsx` on both pages. The app reuses the project
-favicon in `app/favicon.ico`.
+is included on the management pages. `/chat-widget` serves the same widget on a
+transparent page so the student dashboard can show it in a floating corner
+iframe. The app reuses the project favicon in `app/favicon.ico`.
 The light/dark theme preference is shared across routes and saved in browser
 storage.
 

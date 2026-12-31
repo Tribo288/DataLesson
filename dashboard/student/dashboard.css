@@ -1,0 +1,47 @@
+.student-dashboard-card {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.student-dashboard-muted {
+  color: var(--color-text-secondary);
+}
+
+.student-dashboard-progress {
+  background: var(--color-surface-muted);
+}
+
+.student-dashboard-progress > span {
+  background: var(--color-primary);
+}
+
+.student-chat-launcher {
+  position: fixed;
+  z-index: 1000;
+  right: 16px;
+  bottom: 16px;
+  width: 104px;
+  height: 104px;
+  border: 0;
+  background: transparent;
+}
+
+.student-chat-launcher[data-open="true"] {
+  width: min(440px, calc(100vw - 32px));
+  height: min(640px, calc(100vh - 32px));
+}
+
+@media (max-width: 480px) {
+  .student-chat-launcher {
+    right: 8px;
+    bottom: 8px;
+    width: 96px;
+    height: 96px;
+  }
+
+  .student-chat-launcher[data-open="true"] {
+    width: calc(100vw - 16px);
+    height: min(620px, calc(100dvh - 16px));
+  }
+}

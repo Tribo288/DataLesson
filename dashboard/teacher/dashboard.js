@@ -4,10 +4,13 @@ const NAV_ITEMS = [
   { id: "assignments", label: "Bài tập SQL / ERD", icon: "notebook-pen" },
   { id: "grading", label: "Chấm bài & Auto-Grader", icon: "list-checks", badge: "14" },
   { id: "insights", label: "Phân tích lỗi sai", icon: "chart-no-axes-combined" },
+  { id: "ai", label: "Quản lý AI", icon: "bot" },
   { id: "resources", label: "Tài liệu giảng dạy", icon: "library" },
   { id: "settings", label: "Cài đặt", icon: "settings-2" },
 ];
 const ThemeToggle = window.DataLessonThemeToggle;
+const AIManagement = window.TeacherAIManagement;
+const TeacherSections = window.TeacherDashboardSections;
 
 const INITIAL_SUBMISSIONS = [
   { id: "1", name: "Nguyễn Minh Khôi", studentId: "2251162041", className: "K70-CSDL.1", assignment: "Truy vấn JOIN & GROUP BY", kind: "SQL", tests: 8, total: 10, submitted: "09:42 hôm nay", score: "8.0", status: "waiting", initials: "MK", color: "peach" },
@@ -30,6 +33,7 @@ const SECTION_COPY = {
   assignments: ["Bài tập SQL / ERD", "Quản lý đề bài Lab, sơ đồ ERD và lịch giao bài cho các lớp."],
   grading: ["Chấm bài & Auto-Grader", "14 bài nộp đang chờ được xem lại và phản hồi."],
   insights: ["Phân tích lỗi sai", "Khám phá những khái niệm CSDL mà sinh viên cần được hỗ trợ thêm."],
+  ai: ["Quản lý AI", "Theo dõi cách sinh viên sử dụng AI và điều chỉnh kho giáo trình cho lớp học."],
   resources: ["Tài liệu giảng dạy", "Tổng hợp slide, schema mẫu và tài liệu thực hành SQL."],
   settings: ["Cài đặt", "Tùy chỉnh thông tin giảng viên và không gian lớp học."],
 };
@@ -429,6 +433,14 @@ function DashboardApp() {
         <div className="dashboard-content">
           {activeSection === "overview" ? (
             <DashboardContent onCreateLab={() => setModal({ type: "create" })} query={query} filter={filter} onFilterChange={setFilter} submissions={submissions.filter((item) => item.status !== "graded")} onGrade={handleGrade} reminded={reminded} onRemind={remindStudent} />
+          ) : activeSection === "ai" && AIManagement ? (
+            <AIManagement />
+          ) : TeacherSections[activeSection] ? (
+            React.createElement(TeacherSections[activeSection], {
+              onCreateLab: () => setModal({ type: "create" }),
+              onGrade: handleGrade,
+              submissions,
+            })
           ) : (
             <section className="section-placeholder panel">
               <span className="section-placeholder-icon"><Icon name={NAV_ITEMS.find((item) => item.id === activeSection)?.icon || "layout-dashboard"} size={25} /></span>

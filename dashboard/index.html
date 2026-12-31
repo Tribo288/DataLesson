@@ -3,10 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0; url=./teacher/" />
-  <title>DataLesson | Dashboard</title>
+  <meta name="theme-color" content="#176b5b" />
+  <title>Đang mở dashboard | DataLesson</title>
+  <style>
+    body { font: 16px/1.5 system-ui, sans-serif; margin: 0; padding: 3rem; }
+    main { margin: auto; max-width: 36rem; }
+  </style>
 </head>
 <body>
-  <p>Đang mở dashboard. Nếu trang không tự chuyển, <a href="./teacher/">tiếp tục tại đây</a>.</p>
+  <main>
+    <h1>Đang mở dashboard</h1>
+    <p id="dashboard-status" role="status">Đang kiểm tra tài khoản...</p>
+  </main>
+  <script src="../library/scripts/auth.js"></script>
+  <script>
+    (async function routeDashboard() {
+      const status = document.getElementById("dashboard-status");
+      const auth = window.DataLessonAuth;
+
+      if (!auth) {
+        status.textContent = "Chưa khởi tạo được kết nối dịch vụ tài khoản.";
+        return;
+      }
+
+      try {
+        const profile = await auth.getCurrentProfile();
+        if (!profile) {
+          window.location.replace("../login/");
+          return;
+        }
+
+        const role = String(profile.role || "")
+          .trim()
+          .toLocaleLowerCase("vi")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "");
+
+        if (["hs", "student", "hoc sinh"].includes(role)) {
+          window.location.replace("./student/");
+          return;
+        }
+        if (["gv", "teacher", "giang vien", "giao vien", "instructor"].includes(role)) {
+          window.location.replace("./teacher/");
+          return;
+        }
+
+        status.textContent = `Vai trò "${profile.role || "chưa xác định"}" chưa có dashboard.`;
+      } catch (error) {
+        status.textContent = error instanceof Error
+          ? `Không thể mở dashboard: ${error.message}`
+          : "Không thể mở dashboard do lỗi không xác định.";
+      }
+    })();
+  </script>
 </body>
 </html>

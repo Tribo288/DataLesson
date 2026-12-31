@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Script from "next/script";
-import AppHeader from "../components/layout/AppHeader";
-import FloatingChat from "../components/rag-chat/FloatingChat";
+import AppChrome from "../components/layout/AppChrome";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -30,9 +29,7 @@ export default function RootLayout({
         </Script>
       </head>
       <body>
-        <AppHeader />
-        {children}
-        <FloatingChat />
+        <AppChrome>{children}</AppChrome>
       </body>
     </html>
   );
