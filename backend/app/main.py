@@ -1,4 +1,5 @@
 import logging
+import traceback
 
 from fastapi import BackgroundTasks, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -73,7 +74,8 @@ def _process_uploaded_document(
             }
         ).eq("id", document_id).execute()
     except Exception:
-        logger.exception(
+        traceback.print_exc()
+        logger.error(
             "Xử lý tài liệu thất bại (id=%s, file=%s).",
             document_id,
             filename,
@@ -81,7 +83,8 @@ def _process_uploaded_document(
         try:
             _mark_document_failed(document_id)
         except Exception:
-            logger.exception(
+            traceback.print_exc()
+            logger.error(
                 "Không thể dọn dữ liệu của tài liệu lỗi (id=%s).",
                 document_id,
             )

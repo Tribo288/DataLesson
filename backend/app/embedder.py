@@ -1,3 +1,6 @@
+import logging
+import time
+
 from google import genai
 from google.genai import types
 
@@ -8,10 +11,21 @@ from .prompt import build_rag_prompt
 EMBEDDING_MODEL = "gemini-embedding-001"
 ANSWER_MODEL = "gemini-3.5-flash"
 EMBEDDING_DIMENSIONS = 768
-EMBEDDING_BATCH_SIZE = 100
+EMBEDDING_BATCH_SIZE = 10
 DATABASE_INSERT_BATCH_SIZE = 50
 
+logger = logging.getLogger(__name__)
 gemini_client = genai.Client(api_key=GEMINI_API_KEY)
+
+
+def _is_rate_limit_error(error: Exception) -> bool:
+    status_code = getattr(error, "status_code", None)
+    error_code = getattr(error, "code", None)
+    if status_code == 429 or error_code == 429:
+        return True
+
+    error_details = f"{error_code} {error}".upper()
+    return "429" in error_details or "RESOURCE_EXHAUSTED" in error_details
 
 
 def _embedding_values(response: object) -> list[list[float]]:
@@ -33,14 +47,26 @@ def _create_embeddings_batch(
     if not texts:
         return []
 
-    response = gemini_client.models.embed_content(
-        model=EMBEDDING_MODEL,
-        contents=texts,
-        config=types.EmbedContentConfig(
-            task_type=task_type,
-            output_dimensionality=EMBEDDING_DIMENSIONS,
-        ),
-    )
+    for attempt in range(4):
+        try:
+            response = gemini_client.models.embed_content(
+                model=EMBEDDING_MODEL,
+                contents=texts,
+                config=types.EmbedContentConfig(
+                    task_type=task_type,
+                    output_dimensionality=EMBEDDING_DIMENSIONS,
+                ),
+            )
+            break
+        except Exception as error:
+            if not _is_rate_limit_error(error) or attempt == 3:
+                raise
+            logger.warning(
+                "Gemini embedding rate limit; retrying batch (%d/3) in 20 seconds.",
+                attempt + 1,
+            )
+            time.sleep(20)
+
     embeddings = _embedding_values(response)
 
     if len(embeddings) != len(texts):
@@ -90,6 +116,9 @@ def save_chunks_to_db(
             ]
             supabase_client.table("document_chunks").insert(insert_batch).execute()
             inserted_count += len(insert_batch)
+
+        if start + len(batch) < len(chunks):
+            time.sleep(3)
 
     return inserted_count
 

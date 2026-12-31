@@ -1,7 +1,7 @@
 def chunk_text(
     text: str,
-    chunk_size: int = 800,
-    overlap: int = 150,
+    chunk_size: int = 1400,
+    overlap: int = 180,
 ) -> list[str]:
     """Split text into character chunks with overlapping content."""
     if chunk_size <= 0:
