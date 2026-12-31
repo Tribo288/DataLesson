@@ -99,7 +99,7 @@ export default function FloatingChat() {
         <button
           type="button"
           className={styles.toggle}
-          aria-label="Mở trợ lý học tập"
+          aria-label="Mở Mèo giáo sư"
           aria-expanded={false}
           onClick={() => setIsOpen(true)}
         >
@@ -120,11 +120,16 @@ export default function FloatingChat() {
           </svg>
         </button>
       ) : (
-        <section className={styles.panel} aria-label="Trợ lý học tập">
+        <section className={styles.panel} aria-label="Mèo giáo sư">
           <header className={styles.header}>
-            <div>
-              <h2 className={styles.title}>Trợ lý học tập</h2>
-              <p className={styles.subtitle}>Hỏi đáp theo tài liệu</p>
+            <div className={styles.identity}>
+              <span className={styles.mascotAvatar}>
+                <img src="/mascot-wave.webp" alt="" />
+              </span>
+              <div>
+                <h2 className={styles.title}>Mèo giáo sư</h2>
+                <p className={styles.subtitle}>Hỏi đáp theo tài liệu</p>
+              </div>
             </div>
             <button
               type="button"

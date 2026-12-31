@@ -1,7 +1,9 @@
-# DataLesson RAG Chat
+# DataLesson · Quản lý AI học tập
 
-This is a standalone Next.js chat frontend. It does not modify or replace the
-existing static website.
+This standalone Next.js app provides an instructor dashboard for reviewing
+aggregate AI usage during assignments and managing the documents used by the
+course assistant. The dashboard analytics are demonstration data until usage
+events are connected to a backend.
 
 ## Run locally
 
@@ -15,14 +17,18 @@ existing static website.
    npm run dev
    ```
 
-4. Open `http://localhost:3000`.
+4. Open `http://localhost:3000` for AI management or
+   `http://localhost:3000/documents` to manage course documents.
 
-The floating chat is included from `app/layout.tsx` and appears on every page
-in this Next.js app.
+The floating chat, named **Mèo giáo sư**, uses the existing project mascot and
+is included from `app/layout.tsx` on both pages. The app reuses the project
+favicon in `app/favicon.ico`.
+The light/dark theme preference is shared across routes and saved in browser
+storage.
 
-The document management dashboard is available at `/admin/documents`.
-It supports PDF and DOCX uploads, document status and chunk counts, and
-document deletion.
+The `/documents` page supports PDF and DOCX uploads, document status and chunk
+counts, and document deletion. The AI management page links directly to this
+document library for curriculum updates.
 Apply `../database/supabase-rag-match.sql` in the Supabase SQL Editor so the
 backend's service-role RPC can search the shared course-document corpus.
 

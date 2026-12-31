@@ -1,0 +1,266 @@
+.page {
+  min-height: calc(100dvh - 76px);
+  padding: 31px 30px 60px;
+}
+
+.container {
+  display: grid;
+  width: min(100%, 1360px);
+  gap: 17px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.headingCopy {
+  max-width: 760px;
+}
+
+.kicker {
+  margin: 0 0 8px;
+  color: var(--brand);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.85px;
+}
+
+.title {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(27px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  max-width: 620px;
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.refreshButton {
+  display: inline-flex;
+  min-height: 38px;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--surface);
+  padding: 0 12px;
+  color: var(--brand);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 650;
+  transition:
+    border-color 150ms ease,
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+.refreshButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--brand-border);
+  background: var(--brand-soft);
+}
+
+.refreshButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.refreshButton svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.refreshing {
+  animation: rotate 900ms linear infinite;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.metric {
+  display: grid;
+  min-height: 92px;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 15px 17px;
+  box-shadow: var(--shadow);
+  transition:
+    transform 170ms ease,
+    border-color 170ms ease;
+}
+
+.metric:hover {
+  transform: translateY(-1px);
+  border-color: var(--brand-border);
+}
+
+.metricIcon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  grid-row: span 2;
+  place-items: center;
+  border-radius: 11px;
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.metricIcon[data-tone="green"] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.metricIcon[data-tone="orange"] {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.metricIcon svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.metricLabel {
+  align-self: end;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.metricValue {
+  align-self: start;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 750;
+  letter-spacing: -0.6px;
+  line-height: 1.25;
+}
+
+.error {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  border: 1px solid color-mix(in srgb, var(--danger) 30%, var(--border));
+  border-radius: 10px;
+  background: var(--danger-soft);
+  padding: 11px 13px;
+  color: var(--danger);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.error button {
+  flex: 0 0 auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.sections {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.72fr) minmax(0, 1.28fr);
+  align-items: start;
+  gap: 15px;
+}
+
+@keyframes rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 980px) {
+  .sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    padding: 22px 15px 78px;
+  }
+
+  .container {
+    gap: 13px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .metrics {
+    gap: 8px;
+  }
+
+  .metric {
+    min-height: 86px;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 4px 8px;
+    padding: 11px;
+  }
+
+  .metricIcon {
+    width: 30px;
+    height: 30px;
+    grid-row: 1 / span 2;
+  }
+
+  .metricIcon svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .metricLabel {
+    align-self: end;
+    font-size: 9px;
+  }
+
+  .metricValue {
+    align-self: start;
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .refreshButton,
+  .metric {
+    transition: none;
+  }
+
+  .refreshing {
+    animation: none;
+  }
+}
